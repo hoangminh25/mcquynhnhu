@@ -1,0 +1,1766 @@
+{
+  "generatedAt": "2026-12-10T17:05:27.054Z",
+  "pdfProfile": {
+    "driveId": "1AUrA4R3DkK17P3RXToY0v5F-G6C6GIU1",
+    "originalName": "Quỳnh Như I Bilingual Wedding Host.pdf",
+    "src": "/docs/mc-quynh-nhu-profile.pdf",
+    "bytes": 8417946
+  },
+  "brandAssets": [
+    {
+      "id": "cover-opt2",
+      "driveId": "1bhZzywMBoWo9omCkh_gGz8ihcVgExFgF",
+      "originalName": "COVER opt2.png",
+      "src": "/images/brand/cover-opt2.png",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "id": "hinh-1-1",
+      "driveId": "1hU4hW1kW_R_tTDGqhdorSMnKLpPqjya-",
+      "originalName": "HÌNH 1_1.png",
+      "src": "/images/brand/hinh-1-1.png",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "id": "logo-den",
+      "driveId": "1wPt3DO4ncua5XTbGCi521UrSKrIbYUh-",
+      "originalName": "LOGO ĐEN.png",
+      "src": "/images/brand/logo-den.png",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "id": "logo-mau",
+      "driveId": "1igZy3KzR15J0nsYRN8Zr5pzRSyzQyrDg",
+      "originalName": "LOGO MÀU.png",
+      "src": "/images/brand/logo-mau.png",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "id": "logo-trang",
+      "driveId": "1aIsOtJawNxEQW0je5LOKGRLqL3G4wdpv",
+      "originalName": "LOGO TRẮNG.png",
+      "src": "/images/brand/logo-trang.png",
+      "width": 2000,
+      "height": 2000
+    }
+  ],
+  "partners": [
+    {
+      "id": "01-411147419f44f63c450700000ba43aff",
+      "driveId": "1RC4HXybAPJhhLFY9yJRukjZwoR2qgS0A",
+      "originalName": "411147419f44f63c450700000ba43aff.jpg",
+      "src": "/images/partners/01-411147419f44f63c450700000ba43aff.webp",
+      "width": 736,
+      "height": 736
+    },
+    {
+      "id": "02-aeon",
+      "driveId": "1fzPY_ZA3GQitZyLlMXoH0fwknOLmsLvi",
+      "originalName": "aeon.jpg",
+      "src": "/images/partners/02-aeon.webp",
+      "width": 758,
+      "height": 263
+    },
+    {
+      "id": "03-asahi",
+      "driveId": "1OyFl6s0MJSHjk22dWP6CuyZ_8ffMFNeo",
+      "originalName": "asahi.jpg",
+      "src": "/images/partners/03-asahi.webp",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "04-asics",
+      "driveId": "1NCtUo5YCGJmxSTXh0ye75HtKGne64tig",
+      "originalName": "asics.png",
+      "src": "/images/partners/04-asics.webp",
+      "width": 738,
+      "height": 414
+    },
+    {
+      "id": "05-avcd0qhs8",
+      "driveId": "1J5ihlY6CE7JQie2OKxpbo2Ias_Xgl3xO",
+      "originalName": "avcd0qhs8.webp",
+      "src": "/images/partners/05-avcd0qhs8.webp",
+      "width": 1024,
+      "height": 280
+    },
+    {
+      "id": "06-bosch",
+      "driveId": "10ktEds6k21hnmj3TbGBcv5X6BPWTkjGv",
+      "originalName": "bosch.jpg",
+      "src": "/images/partners/06-bosch.webp",
+      "width": 447,
+      "height": 447
+    },
+    {
+      "id": "07-corteva-agriscience-logo",
+      "driveId": "1HwqugcANAt2xntlzLv0LFjrBnDzRhVoQ",
+      "originalName": "Corteva-Agriscience-Logo.png",
+      "src": "/images/partners/07-corteva-agriscience-logo.png",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "id": "08-dyson",
+      "driveId": "1_N2koUarSliGm0karRO5Wv8o4xRSzeg7",
+      "originalName": "dyson.jpg",
+      "src": "/images/partners/08-dyson.webp",
+      "width": 728,
+      "height": 374
+    },
+    {
+      "id": "09-home",
+      "driveId": "1ArEcT-gsii7o26QLEU60gN3o6FEe1oyg",
+      "originalName": "home.png",
+      "src": "/images/partners/09-home.webp",
+      "width": 710,
+      "height": 432
+    },
+    {
+      "id": "10-images",
+      "driveId": "1HMJkwRGCsSOce5EZc9K9FXNEAv-ioI2D",
+      "originalName": "images.jpg",
+      "src": "/images/partners/10-images.webp",
+      "width": 710,
+      "height": 432
+    },
+    {
+      "id": "11-images",
+      "driveId": "1a_9iBl6Zwx2l3JPvVuKapHu9AdEIjVvY",
+      "originalName": "images.png",
+      "src": "/images/partners/11-images.webp",
+      "width": 238,
+      "height": 136
+    },
+    {
+      "id": "12-img-0673",
+      "driveId": "1IvUd6BAZLwId824UlnQfDmffqbL5qak5",
+      "originalName": "IMG_0673.JPG",
+      "src": "/images/partners/12-img-0673.webp",
+      "width": 2560,
+      "height": 3662
+    },
+    {
+      "id": "13-kkv",
+      "driveId": "1xnR9G5iA7HaOH-slKt2eS0bIKTpIRgpL",
+      "originalName": "kkv.png",
+      "src": "/images/partners/13-kkv.webp",
+      "width": 708,
+      "height": 282
+    },
+    {
+      "id": "14-lge-logo-heritagered-grey-cmyk",
+      "driveId": "1WCIDsNWBCow3ttZu1ycUbTG9IPIkFAm5",
+      "originalName": "LGE_Logo_HeritageRed_Grey_CMYK.png",
+      "src": "/images/partners/14-lge-logo-heritagered-grey-cmyk.png",
+      "width": 2000,
+      "height": 1083
+    },
+    {
+      "id": "15-logo-toyota-inkythuatso-3-01-11-15-03-22",
+      "driveId": "1vc-8W31k5Bs1OeLU3YoW0IVXvARGM50m",
+      "originalName": "logo-toyota-inkythuatso-3-01-11-15-03-22.jpg",
+      "src": "/images/partners/15-logo-toyota-inkythuatso-3-01-11-15-03-22.webp",
+      "width": 731,
+      "height": 596
+    },
+    {
+      "id": "16-made-with-care-new-zealand-white-on-transparent",
+      "driveId": "1TOCG6UVAZqazWvfIJ54CW6pXu5s-X-SA",
+      "originalName": "Made-With-Care-New-Zealand-White-on-Transparent.png",
+      "src": "/images/partners/16-made-with-care-new-zealand-white-on-transparent.png",
+      "width": 697,
+      "height": 607
+    },
+    {
+      "id": "17-mitsu",
+      "driveId": "1GIEsH-JlzIfytyHt3T6pYsxoUpbk-sxd",
+      "originalName": "mitsu.jpg",
+      "src": "/images/partners/17-mitsu.webp",
+      "width": 400,
+      "height": 260
+    },
+    {
+      "id": "18-philips",
+      "driveId": "1b8r8WdOtA2PndLmAebMlzPJnVq5ms3pi",
+      "originalName": "philips.png",
+      "src": "/images/partners/18-philips.webp",
+      "width": 447,
+      "height": 447
+    },
+    {
+      "id": "19-skoda-logo",
+      "driveId": "11x7qWJRqaZs3YWY-ENbXDM4wbPOxtG2M",
+      "originalName": "Skoda-logo.png",
+      "src": "/images/partners/19-skoda-logo.png",
+      "width": 2200,
+      "height": 1238
+    },
+    {
+      "id": "20-vietcom",
+      "driveId": "1DevV9HjHoa2Xl59VhqXacJfIu4wGDvXv",
+      "originalName": "vietcom.png",
+      "src": "/images/partners/20-vietcom.webp",
+      "width": 447,
+      "height": 447
+    },
+    {
+      "id": "21-yadea",
+      "driveId": "17UHiVwcSiZGndlVsMtQrOexeQjZOKgca",
+      "originalName": "yadea.png",
+      "src": "/images/partners/21-yadea.webp",
+      "width": 447,
+      "height": 447
+    }
+  ],
+  "editorialPortraits": [
+    {
+      "id": "1",
+      "driveId": "1uMvkXOcJNGK79eTbRHA_2jaufyIZPSQ-",
+      "originalName": "1.JPG",
+      "title": "1",
+      "src": "/images/editorial/1.webp",
+      "width": 2560,
+      "height": 3848
+    },
+    {
+      "id": "1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db",
+      "driveId": "12SZ5MjcJ6kHT7KBZJ5BOEgVxBKq3M0tn",
+      "originalName": "1794234303947_2128965195230597562_4290309952219313851_d9484664e24c00834a6de0ea244ac1db.jpg",
+      "title": "1794234303947_2128965195230597562_4290309952219313851_d9484664e24c00834a6de0ea244ac1db",
+      "src": "/images/editorial/1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db.webp",
+      "width": 1170,
+      "height": 2080
+    },
+    {
+      "id": "1794829083505-2128965195230597562-4290309952219313851-0ee721bdb40bd8eff799b65815cf704b",
+      "driveId": "1-ZfwXqNh272FpoNrZQuFtYt2E1VF3Jpk",
+      "originalName": "1794829083505_2128965195230597562_4290309952219313851_0ee721bdb40bd8eff799b65815cf704b.jpg",
+      "title": "1794829083505_2128965195230597562_4290309952219313851_0ee721bdb40bd8eff799b65815cf704b",
+      "src": "/images/editorial/1794829083505-2128965195230597562-4290309952219313851-0ee721bdb40bd8eff799b65815cf704b.webp",
+      "width": 1920,
+      "height": 2560
+    },
+    {
+      "id": "2",
+      "driveId": "1TR07tG3eqBfRd84fJQ-J2NuKa8JP0aUy",
+      "originalName": "2.JPG",
+      "title": "2",
+      "src": "/images/editorial/2.webp",
+      "width": 2560,
+      "height": 3633
+    },
+    {
+      "id": "3",
+      "driveId": "1Wodu08Yulwa33oldkKsOk4IMaban-BCI",
+      "originalName": "3.JPG",
+      "title": "3",
+      "src": "/images/editorial/3.webp",
+      "width": 2560,
+      "height": 3662
+    },
+    {
+      "id": "4",
+      "driveId": "1FoOWw2JiuT3eOpgaaNPQyeCx9vyrqIjT",
+      "originalName": "4.JPG",
+      "title": "4",
+      "src": "/images/editorial/4.webp",
+      "width": 2560,
+      "height": 3947
+    },
+    {
+      "id": "img-0674",
+      "driveId": "1XzM1oZzooSpwfGCpmaTxrm3POwTbBgqH",
+      "originalName": "IMG_0674.JPG",
+      "title": "IMG_0674",
+      "src": "/images/editorial/img-0674.webp",
+      "width": 2560,
+      "height": 3848
+    },
+    {
+      "id": "img-0679",
+      "driveId": "117L4iOh7xU37t_nzdNg7-dm94k1pOyKm",
+      "originalName": "IMG_0679.JPG",
+      "title": "IMG_0679",
+      "src": "/images/editorial/img-0679.webp",
+      "width": 2560,
+      "height": 3951
+    },
+    {
+      "id": "img-2933",
+      "driveId": "1R8X3oQ4A-UhHtHMStlxA9DDN9mPbioVo",
+      "originalName": "IMG_2933.HEIC",
+      "title": "IMG_2933",
+      "src": "/images/editorial/img-2933.webp",
+      "width": 2560,
+      "height": 3415
+    },
+    {
+      "id": "img-2939",
+      "driveId": "1vgqgMOjFG0FbmY-U_0N9nZO4F7H2iHvq",
+      "originalName": "IMG_2939.JPG",
+      "title": "IMG_2939",
+      "src": "/images/editorial/img-2939.webp",
+      "width": 2560,
+      "height": 3840
+    },
+    {
+      "id": "img-3001",
+      "driveId": "1cHuTPtbSnpGNWM_EyKgCDzQoD2LVSt2J",
+      "originalName": "IMG_3001.JPG",
+      "title": "IMG_3001",
+      "src": "/images/editorial/img-3001.webp",
+      "width": 2560,
+      "height": 3414
+    },
+    {
+      "id": "img-3311",
+      "driveId": "1gKTsGlkl9fQ0KA1EKzyxv9HvuPO7pJ4C",
+      "originalName": "IMG_3311.JPG",
+      "title": "IMG_3311",
+      "src": "/images/editorial/img-3311.webp",
+      "width": 2560,
+      "height": 3413
+    },
+    {
+      "id": "img-3327",
+      "driveId": "18xodyBGD0iFwCw1pvvebcVNDUMMxEBVK",
+      "originalName": "IMG_3327.JPG",
+      "title": "IMG_3327",
+      "src": "/images/editorial/img-3327.webp",
+      "width": 1935,
+      "height": 3263
+    }
+  ],
+  "awardFeature": {
+    "id": "a-quan-vietnam-wedding-host-2026",
+    "driveId": "1maLsQ0EAo_p4Pim_44ArEev9P_vNzm3T",
+    "originalName": "Á Quân VIETNAM WEDDING HOST 2026",
+    "title": "Á Quân VIETNAM WEDDING HOST 2026",
+    "src": "/images/award/a-quan-vietnam-wedding-host-2026.webp",
+    "width": 1197,
+    "height": 1314
+  },
+  "albums": [
+    {
+      "slug": "aidan-nam-phuong",
+      "title": "Aidan & Nam Phương",
+      "driveId": "1rDoV5ZR7qbXCAx3QTaACxwR0wO9gSAcj",
+      "photos": [
+        {
+          "id": "aidan-nam-phuong-01-615356760-913377741184224-6958515617345273640-n",
+          "driveId": "1pmmT55eC1u41LzSkDePbZAL4QvRtTuVi",
+          "originalName": "615356760_913377741184224_6958515617345273640_n.jpg",
+          "title": "615356760_913377741184224_6958515617345273640_n",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/01-615356760-913377741184224-6958515617345273640-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "aidan-nam-phuong-02-624601805-928301423025189-2974967957120938887-n",
+          "driveId": "1-n9DP1rlMg52WA5t693qcCYbO7KmRTo2",
+          "originalName": "624601805_928301423025189_2974967957120938887_n.jpg",
+          "title": "624601805_928301423025189_2974967957120938887_n",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/02-624601805-928301423025189-2974967957120938887-n.webp",
+          "width": 1365,
+          "height": 2047
+        },
+        {
+          "id": "aidan-nam-phuong-03-627590662-928301436358521-8243119967049846250-n",
+          "driveId": "154yBAalj-PzqHWxSN7un2QTI8vNA7vv5",
+          "originalName": "627590662_928301436358521_8243119967049846250_n.jpg",
+          "title": "627590662_928301436358521_8243119967049846250_n",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/03-627590662-928301436358521-8243119967049846250-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "aidan-nam-phuong-04-627811108-928301506358514-6621131689112329372-n",
+          "driveId": "14HNUV4WAkeUCCd_vwsC6HF4eyO06n3gp",
+          "originalName": "627811108_928301506358514_6621131689112329372_n.jpg",
+          "title": "627811108_928301506358514_6621131689112329372_n",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/04-627811108-928301506358514-6621131689112329372-n.webp",
+          "width": 2047,
+          "height": 1364
+        },
+        {
+          "id": "aidan-nam-phuong-05-ballroom-1",
+          "driveId": "12ipdu3j3L6eA7G0NiCfesz5fd46Zy_Sm",
+          "originalName": "ballroom 1",
+          "title": "ballroom 1",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/05-ballroom-1.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "aidan-nam-phuong-06-ballroom-2",
+          "driveId": "1SviQY1k_oH1DhUxWNveQCZKCwiP9Rxfr",
+          "originalName": "ballroom 2",
+          "title": "ballroom 2",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/06-ballroom-2.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "id": "aidan-nam-phuong-07-gs",
+          "driveId": "1M0oLcFCrULWuNRtQxkaMotLHEjO-7GMt",
+          "originalName": "GS",
+          "title": "GS",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/07-gs.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "aidan-nam-phuong-08-z7562693739525-eb7f04d80027808fe2a325525b507310",
+          "driveId": "1z3pSi5uPxcoF6B1QDuqCSKtKIsEWJt_6",
+          "originalName": "z7562693739525_eb7f04d80027808fe2a325525b507310.jpg",
+          "title": "z7562693739525_eb7f04d80027808fe2a325525b507310",
+          "albumSlug": "aidan-nam-phuong",
+          "albumTitle": "Aidan & Nam Phương",
+          "src": "/images/albums/aidan-nam-phuong/08-z7562693739525-eb7f04d80027808fe2a325525b507310.webp",
+          "width": 1280,
+          "height": 852
+        }
+      ]
+    },
+    {
+      "slug": "aishen-huyen-tram",
+      "title": "Aishen & Huyền Trâm",
+      "driveId": "1MNTVTYs3gaI5YAKcsrCxVsH1croHSM2x",
+      "photos": [
+        {
+          "id": "aishen-huyen-tram-01-1",
+          "driveId": "1V7Z-XDw6RQTkloH8hih5ayo-o6fNroEY",
+          "originalName": "1",
+          "title": "1",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/01-1.webp",
+          "width": 1170,
+          "height": 1821
+        },
+        {
+          "id": "aishen-huyen-tram-02-2",
+          "driveId": "1ZEHMAlK6xDmferrDqub-PhxlZj_QyZLN",
+          "originalName": "2",
+          "title": "2",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/02-2.webp",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "id": "aishen-huyen-tram-03-3",
+          "driveId": "1Q0VrOhcxOKSrUpAZj-kD-gtz_nzteHCd",
+          "originalName": "3",
+          "title": "3",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/03-3.webp",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "id": "aishen-huyen-tram-04-img-6375",
+          "driveId": "1V4HCOU-RGZ744tmbjYSPQeGoOjXd5Yb0",
+          "originalName": "IMG_6375.JPG",
+          "title": "IMG_6375",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/04-img-6375.webp",
+          "width": 1170,
+          "height": 1917
+        },
+        {
+          "id": "aishen-huyen-tram-05-img-6376",
+          "driveId": "1yvNFlED6KjkZIxIhiUny9RufDeajoD30",
+          "originalName": "IMG_6376.JPG",
+          "title": "IMG_6376",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/05-img-6376.webp",
+          "width": 970,
+          "height": 1605
+        },
+        {
+          "id": "aishen-huyen-tram-06-img-6377",
+          "driveId": "1UdsurB0yXH_aj7QxdZSo3iUkb6MrX2N1",
+          "originalName": "IMG_6377.HEIC",
+          "title": "IMG_6377",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/06-img-6377.webp",
+          "width": 2560,
+          "height": 3413
+        },
+        {
+          "id": "aishen-huyen-tram-07-img-6378",
+          "driveId": "1VHfJIMvJepPpzD1_fPv6EA60byc4s87P",
+          "originalName": "IMG_6378.HEIC",
+          "title": "IMG_6378",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/07-img-6378.webp",
+          "width": 2560,
+          "height": 3413
+        },
+        {
+          "id": "aishen-huyen-tram-08-img-6379",
+          "driveId": "1OTnicJSB-OqWifw87jKV137-UkQCfWuO",
+          "originalName": "IMG_6379.HEIC",
+          "title": "IMG_6379",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/08-img-6379.webp",
+          "width": 2462,
+          "height": 3116
+        },
+        {
+          "id": "aishen-huyen-tram-09-img-6380",
+          "driveId": "1YqCWYItQwl_8-mgRJS-YVeuXNYhT56RO",
+          "originalName": "IMG_6380.HEIC",
+          "title": "IMG_6380",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/09-img-6380.webp",
+          "width": 1974,
+          "height": 2676
+        },
+        {
+          "id": "aishen-huyen-tram-10-img-6381",
+          "driveId": "1HuiV7OtJpRmOPFArEcAHA_bsG8oFxkw7",
+          "originalName": "IMG_6381.JPG",
+          "title": "IMG_6381",
+          "albumSlug": "aishen-huyen-tram",
+          "albumTitle": "Aishen & Huyền Trâm",
+          "src": "/images/albums/aishen-huyen-tram/10-img-6381.webp",
+          "width": 1717,
+          "height": 1642
+        }
+      ]
+    },
+    {
+      "slug": "askan-hoai-thuong",
+      "title": "Askan & Hoài Thương",
+      "driveId": "1JIXGqgoWuhksD-uUbir3SannyAffFLqr",
+      "photos": [
+        {
+          "id": "askan-hoai-thuong-01-img-0336",
+          "driveId": "1x8Alm_7lTuQAU3r0nP5aMYMMS8EBsx0A",
+          "originalName": "IMG_0336.jpg",
+          "title": "IMG_0336",
+          "albumSlug": "askan-hoai-thuong",
+          "albumTitle": "Askan & Hoài Thương",
+          "src": "/images/albums/askan-hoai-thuong/01-img-0336.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "askan-hoai-thuong-02-img-0337",
+          "driveId": "1tqR1MrZUgl5v1bG1QGhHMUtzQJZV9ZXp",
+          "originalName": "IMG_0337.jpg",
+          "title": "IMG_0337",
+          "albumSlug": "askan-hoai-thuong",
+          "albumTitle": "Askan & Hoài Thương",
+          "src": "/images/albums/askan-hoai-thuong/02-img-0337.webp",
+          "width": 2245,
+          "height": 1707
+        },
+        {
+          "id": "askan-hoai-thuong-03-img-0338",
+          "driveId": "1RR-ABAPs7nREmb9tNggK0xy8q2X-Jqk7",
+          "originalName": "IMG_0338.heic",
+          "title": "IMG_0338",
+          "albumSlug": "askan-hoai-thuong",
+          "albumTitle": "Askan & Hoài Thương",
+          "src": "/images/albums/askan-hoai-thuong/03-img-0338.webp",
+          "width": 2560,
+          "height": 2194
+        },
+        {
+          "id": "askan-hoai-thuong-04-img-0339",
+          "driveId": "11EnS1p5ZjTecIX9Wl2Op01pl4FyLQ6xi",
+          "originalName": "IMG_0339.heic",
+          "title": "IMG_0339",
+          "albumSlug": "askan-hoai-thuong",
+          "albumTitle": "Askan & Hoài Thương",
+          "src": "/images/albums/askan-hoai-thuong/04-img-0339.webp",
+          "width": 2560,
+          "height": 2973
+        }
+      ]
+    },
+    {
+      "slug": "manni-duyen-ngoc",
+      "title": "Manni & Duyên Ngọc",
+      "driveId": "1L6J6gnF9aCoPDjGs7sld-vjf3jbKf7y1",
+      "photos": [
+        {
+          "id": "manni-duyen-ngoc-01-1",
+          "driveId": "1BzNz0NgCjbHVhLloMy9vzUkOjvLcK_aS",
+          "originalName": "1",
+          "title": "1",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/01-1.webp",
+          "width": 1707,
+          "height": 2276
+        },
+        {
+          "id": "manni-duyen-ngoc-02-1785047269891-2361631227849581047-2361631227849581047-782eae2248d8dc9a9a558d32713d044a",
+          "driveId": "16N4o29LqYzxO1-7HhCs4SQdhvTgqaFEd",
+          "originalName": "1785047269891_2361631227849581047_2361631227849581047_782eae2248d8dc9a9a558d32713d044a.jpg",
+          "title": "1785047269891_2361631227849581047_2361631227849581047_782eae2248d8dc9a9a558d32713d044a",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/02-1785047269891-2361631227849581047-2361631227849581047-782eae2248d8dc9a9a558d32713d044a.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "manni-duyen-ngoc-03-1785047269946-2361631227849581047-2361631227849581047-69cfc2547bf9957f21060f4b1a9a9cf9",
+          "driveId": "1UYncddLOn9ZhITo1FgH_lqZIJ8Tq2hMQ",
+          "originalName": "1785047269946_2361631227849581047_2361631227849581047_69cfc2547bf9957f21060f4b1a9a9cf9.jpg",
+          "title": "1785047269946_2361631227849581047_2361631227849581047_69cfc2547bf9957f21060f4b1a9a9cf9",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/03-1785047269946-2361631227849581047-2361631227849581047-69cfc2547bf9957f21060f4b1a9a9cf9.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "manni-duyen-ngoc-04-1785047269961-2361631227849581047-2361631227849581047-7fddd02948685a62f957609b6e030615",
+          "driveId": "1Edl1FEOvvc-Q0fFqyedbu_Y_VDVA70vE",
+          "originalName": "1785047269961_2361631227849581047_2361631227849581047_7fddd02948685a62f957609b6e030615.jpg",
+          "title": "1785047269961_2361631227849581047_2361631227849581047_7fddd02948685a62f957609b6e030615",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/04-1785047269961-2361631227849581047-2361631227849581047-7fddd02948685a62f957609b6e030615.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "manni-duyen-ngoc-05-1785047270000-2361631227849581047-2361631227849581047-952034e02dbf5370f7fbc0912f2ffe77",
+          "driveId": "1w4dyk_lvUVE0Mgdcu8LYZMOgkAS_8HEH",
+          "originalName": "1785047270000_2361631227849581047_2361631227849581047_952034e02dbf5370f7fbc0912f2ffe77.jpg",
+          "title": "1785047270000_2361631227849581047_2361631227849581047_952034e02dbf5370f7fbc0912f2ffe77",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/05-1785047270000-2361631227849581047-2361631227849581047-952034e02dbf5370f7fbc0912f2ffe77.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-06-1785047270021-2361631227849581047-2361631227849581047-a14398ddbb9709c6d01ec2e42a11e0b3",
+          "driveId": "1-IAwxoEoOHeWhdiNmk4xUaHfysuGZCrK",
+          "originalName": "1785047270021_2361631227849581047_2361631227849581047_a14398ddbb9709c6d01ec2e42a11e0b3.jpg",
+          "title": "1785047270021_2361631227849581047_2361631227849581047_a14398ddbb9709c6d01ec2e42a11e0b3",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/06-1785047270021-2361631227849581047-2361631227849581047-a14398ddbb9709c6d01ec2e42a11e0b3.webp",
+          "width": 1707,
+          "height": 2560
+        },
+        {
+          "id": "manni-duyen-ngoc-07-1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db",
+          "driveId": "1VkjZEQE9rtZ0y0yAzBEwUVIOpg_xZj7E",
+          "originalName": "1794234303947_2128965195230597562_4290309952219313851_d9484664e24c00834a6de0ea244ac1db.jpg",
+          "title": "1794234303947_2128965195230597562_4290309952219313851_d9484664e24c00834a6de0ea244ac1db",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/07-1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db.webp",
+          "width": 1170,
+          "height": 2080
+        },
+        {
+          "id": "manni-duyen-ngoc-08-2",
+          "driveId": "1n11TCl8oVcVvy5QyvbOOXqOFHmGOSSc6",
+          "originalName": "2",
+          "title": "2",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/08-2.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "manni-duyen-ngoc-09-3",
+          "driveId": "1ukkur5vhiiiuHCQLftik0dvhKJ5xJQR5",
+          "originalName": "3",
+          "title": "3",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/09-3.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "manni-duyen-ngoc-10-749896893-1381880073894632-8489661654918076010-n",
+          "driveId": "1El5FvQa9--kHkyZ1Qau_cUYPeHHpXqO_",
+          "originalName": "749896893_1381880073894632_8489661654918076010_n.jpg",
+          "title": "749896893_1381880073894632_8489661654918076010_n",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/10-749896893-1381880073894632-8489661654918076010-n.webp",
+          "width": 1536,
+          "height": 2048
+        },
+        {
+          "id": "manni-duyen-ngoc-11-751591705-1381880003894639-7077442418015423657-n",
+          "driveId": "1sD7YSS24CpLj297rmr99Mabx2lkzU4Oh",
+          "originalName": "751591705_1381880003894639_7077442418015423657_n.jpg",
+          "title": "751591705_1381880003894639_7077442418015423657_n",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/11-751591705-1381880003894639-7077442418015423657-n.webp",
+          "width": 1536,
+          "height": 2048
+        }
+      ]
+    },
+    {
+      "slug": "mathias-yen-phuong",
+      "title": "Mathias & Yến Phượng",
+      "driveId": "1SE8GLskBdDOWJqqqQVAzrPMRDw0MEGr4",
+      "photos": [
+        {
+          "id": "mathias-yen-phuong-01-1",
+          "driveId": "1oR4SuzU0iWiEHIwvyTPN234r7SG99MM_",
+          "originalName": "1",
+          "title": "1",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/01-1.webp",
+          "width": 1101,
+          "height": 1651
+        },
+        {
+          "id": "mathias-yen-phuong-02-2",
+          "driveId": "1GYm488boIP1zzYZjIJEUfrnkACHyrU3Y",
+          "originalName": "2",
+          "title": "2",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/02-2.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "mathias-yen-phuong-03-img-3812",
+          "driveId": "1sF_XNlty2uXkO3OfbVljJATaLz79CtB2",
+          "originalName": "IMG_3812.JPG",
+          "title": "IMG_3812",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/03-img-3812.webp",
+          "width": 2560,
+          "height": 1706
+        },
+        {
+          "id": "mathias-yen-phuong-04-img-3817",
+          "driveId": "1i-d_jUSMiPNQusUGyk4vm4j7qF6CFJJy",
+          "originalName": "IMG_3817.JPG",
+          "title": "IMG_3817",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/04-img-3817.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "mathias-yen-phuong-05-img-3819",
+          "driveId": "1YVw-TcfIljrOFvUr7yMUgI0d_-cDY-IJ",
+          "originalName": "IMG_3819.JPG",
+          "title": "IMG_3819",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/05-img-3819.webp",
+          "width": 1393,
+          "height": 2149
+        },
+        {
+          "id": "mathias-yen-phuong-06-img-3820",
+          "driveId": "1rzJJAckOYxb9hPP1laplxu_1wfYuiqtu",
+          "originalName": "IMG_3820.JPG",
+          "title": "IMG_3820",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/06-img-3820.webp",
+          "width": 1641,
+          "height": 2333
+        },
+        {
+          "id": "mathias-yen-phuong-07-img-3821",
+          "driveId": "184ccNa0G2osbwFh1JeShSGv6-Ra8Ils-",
+          "originalName": "IMG_3821.JPG",
+          "title": "IMG_3821",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/07-img-3821.webp",
+          "width": 1418,
+          "height": 1707
+        },
+        {
+          "id": "mathias-yen-phuong-08-img-3823",
+          "driveId": "1qmwtn6tATMy-vPZknszutao1aOTTuJ4F",
+          "originalName": "IMG_3823.JPG",
+          "title": "IMG_3823",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/08-img-3823.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "mathias-yen-phuong-09-img-3825",
+          "driveId": "1W1Ad3Bx2IkM8bdI-GjLhCxnn6y6FEfUs",
+          "originalName": "IMG_3825.JPG",
+          "title": "IMG_3825",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/09-img-3825.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "mathias-yen-phuong-10-img-3826",
+          "driveId": "1TxLoxHxR3H21hdg394PkCWLf-Hdly3Bb",
+          "originalName": "IMG_3826.JPG",
+          "title": "IMG_3826",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/10-img-3826.webp",
+          "width": 2560,
+          "height": 4044
+        },
+        {
+          "id": "mathias-yen-phuong-11-img-3827",
+          "driveId": "1Pe8eqfGcWlCLywiOGcbdpiNzt0Bhfn0o",
+          "originalName": "IMG_3827.JPG",
+          "title": "IMG_3827",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/11-img-3827.webp",
+          "width": 2048,
+          "height": 1314
+        },
+        {
+          "id": "mathias-yen-phuong-12-img-3843",
+          "driveId": "16OgLVzQjxCm2fcSmNoT7h0OZvBTD_mwv",
+          "originalName": "IMG_3843.JPG",
+          "title": "IMG_3843",
+          "albumSlug": "mathias-yen-phuong",
+          "albumTitle": "Mathias & Yến Phượng",
+          "src": "/images/albums/mathias-yen-phuong/12-img-3843.webp",
+          "width": 2332,
+          "height": 3224
+        }
+      ]
+    },
+    {
+      "slug": "ozzy-thuy-hang",
+      "title": "Ozzy & Thuý Hằng",
+      "driveId": "1ZNHclAPKZl9-EqX_1oVgrwrd0cAoemrJ",
+      "photos": [
+        {
+          "id": "ozzy-thuy-hang-01-1",
+          "driveId": "13w7eZjoSi7ttCdTEtfsBoPsTAjFAnNYr",
+          "originalName": "1",
+          "title": "1",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/01-1.webp",
+          "width": 2560,
+          "height": 1703
+        },
+        {
+          "id": "ozzy-thuy-hang-02-img-4972",
+          "driveId": "1SHdq2oKze2opoBcEbwdmFvjoo8BY-7Ld",
+          "originalName": "IMG_4972.HEIC",
+          "title": "IMG_4972",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/02-img-4972.webp",
+          "width": 2560,
+          "height": 1963
+        },
+        {
+          "id": "ozzy-thuy-hang-03-img-4974",
+          "driveId": "12r_JR02v_K4zNsOaFDHKYUNq0rTBI8-U",
+          "originalName": "IMG_4974.HEIC",
+          "title": "IMG_4974",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/03-img-4974.webp",
+          "width": 2560,
+          "height": 3366
+        },
+        {
+          "id": "ozzy-thuy-hang-04-img-5758",
+          "driveId": "1hz2ODP2cVkQSJiYySpJd2k2vHkAHIPvT",
+          "originalName": "IMG_5758.JPG",
+          "title": "IMG_5758",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/04-img-5758.webp",
+          "width": 2560,
+          "height": 1651
+        },
+        {
+          "id": "ozzy-thuy-hang-05-img-5759",
+          "driveId": "1Vuc4V59ufRK0F5DoKRMtlRkDzDNTKFDF",
+          "originalName": "IMG_5759.JPG",
+          "title": "IMG_5759",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/05-img-5759.webp",
+          "width": 2560,
+          "height": 1703
+        },
+        {
+          "id": "ozzy-thuy-hang-06-img-5760",
+          "driveId": "1icYsksg3slSzVz9uazhIGU18inLc7u5t",
+          "originalName": "IMG_5760.JPG",
+          "title": "IMG_5760",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/06-img-5760.webp",
+          "width": 2560,
+          "height": 1328
+        },
+        {
+          "id": "ozzy-thuy-hang-07-img-5767",
+          "driveId": "1fMw9LBE7nf_fpsw83n49Ypffvqdy4AEu",
+          "originalName": "IMG_5767.JPG",
+          "title": "IMG_5767",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/07-img-5767.webp",
+          "width": 2560,
+          "height": 1370
+        },
+        {
+          "id": "ozzy-thuy-hang-08-img-5768",
+          "driveId": "1z_7Jp3KJzEwcgCuKP0TFgrJf9iOyS3R6",
+          "originalName": "IMG_5768.JPG",
+          "title": "IMG_5768",
+          "albumSlug": "ozzy-thuy-hang",
+          "albumTitle": "Ozzy & Thuý Hằng",
+          "src": "/images/albums/ozzy-thuy-hang/08-img-5768.webp",
+          "width": 2560,
+          "height": 1462
+        }
+      ]
+    },
+    {
+      "slug": "su-kien-cuoi-white-palace",
+      "title": "Sự kiện cưới White Palace",
+      "driveId": "1fuAhyacaO5GPJqmLiocxzOyqUgTSU0h2",
+      "photos": [
+        {
+          "id": "su-kien-cuoi-white-palace-01-ballroom-1",
+          "driveId": "1xu9BylKTWcPiC730cDxuEtR2IVtmWW3p",
+          "originalName": "Ballroom 1",
+          "title": "Ballroom 1",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/01-ballroom-1.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-02-ballroom-2",
+          "driveId": "1yM2VxCR94EOsmF34GhFnwpRh6WwKnDdJ",
+          "originalName": "Ballroom 2",
+          "title": "Ballroom 2",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/02-ballroom-2.webp",
+          "width": 1365,
+          "height": 2048
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-03-gs-1",
+          "driveId": "19NqJSn6FXJaS6AyvUcUB1y5PogaMn8_Q",
+          "originalName": "GS 1",
+          "title": "GS 1",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/03-gs-1.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-04-gs-2",
+          "driveId": "1jfF5z0uNCP0iKDPcOwkDnm6BI_EiSHpQ",
+          "originalName": "GS 2",
+          "title": "GS 2",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/04-gs-2.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-05-gs-3",
+          "driveId": "1xiw1byyBaz9PqjWUe0huDzX0AKi9LluY",
+          "originalName": "GS 3",
+          "title": "GS 3",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/05-gs-3.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-06-img-2454",
+          "driveId": "1uYz1eqzQQo0vBP62xTAQxvzcjB4ME2AN",
+          "originalName": "IMG_2454.JPG",
+          "title": "IMG_2454",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/06-img-2454.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-07-img-2458",
+          "driveId": "1tgOyowt4MxG3e1VXzkAkruDncVZk_pIS",
+          "originalName": "IMG_2458.JPG",
+          "title": "IMG_2458",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/07-img-2458.webp",
+          "width": 2560,
+          "height": 1706
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-08-img-2459",
+          "driveId": "12YyhTk32Bl3uU-ln0cxSg-TH1Jd5YyE7",
+          "originalName": "IMG_2459.JPG",
+          "title": "IMG_2459",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/08-img-2459.webp",
+          "width": 2560,
+          "height": 1706
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-09-img-2499",
+          "driveId": "1pOZrQ128RkmxtrSWySjwwqIxaLcToqwy",
+          "originalName": "IMG_2499.JPG",
+          "title": "IMG_2499",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/09-img-2499.webp",
+          "width": 2560,
+          "height": 3840
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-10-img-2534",
+          "driveId": "1MBwFh6BJkUekCz0AgIMfzLi7ZxU8u9f9",
+          "originalName": "IMG_2534.JPG",
+          "title": "IMG_2534",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/10-img-2534.webp",
+          "width": 2560,
+          "height": 1716
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-11-img-2535",
+          "driveId": "1-5qmugyoXTwd78Ox9gyG6zpmxd_ZVKe5",
+          "originalName": "IMG_2535.JPG",
+          "title": "IMG_2535",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/11-img-2535.webp",
+          "width": 2560,
+          "height": 1706
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-12-img-2536",
+          "driveId": "1ftfRgNR5Zf_umom2izCZXmdrfvscw-OL",
+          "originalName": "IMG_2536.JPG",
+          "title": "IMG_2536",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/12-img-2536.webp",
+          "width": 1706,
+          "height": 2560
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-13-img-2538",
+          "driveId": "1pws6KhB54DqUBQ6rJ5I4R_L-Yv59tQ__",
+          "originalName": "IMG_2538.JPG",
+          "title": "IMG_2538",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/13-img-2538.webp",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-14-img-2542",
+          "driveId": "1EgTAuNQEPMyeQCsM32oToQYaIEdgGQsX",
+          "originalName": "IMG_2542.JPG",
+          "title": "IMG_2542",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/14-img-2542.webp",
+          "width": 2560,
+          "height": 3840
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-15-img-2543",
+          "driveId": "1t-lTyLskkRUz69pQWbu1whDZTFTDQaJB",
+          "originalName": "IMG_2543.JPG",
+          "title": "IMG_2543",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/15-img-2543.webp",
+          "width": 2560,
+          "height": 3840
+        },
+        {
+          "id": "su-kien-cuoi-white-palace-16-img-2544",
+          "driveId": "1eF7_iKMlTtNLNQIO-m7tQcaAkrbwDJkr",
+          "originalName": "IMG_2544.JPG",
+          "title": "IMG_2544",
+          "albumSlug": "su-kien-cuoi-white-palace",
+          "albumTitle": "Sự kiện cưới White Palace",
+          "src": "/images/albums/su-kien-cuoi-white-palace/16-img-2544.webp",
+          "width": 2048,
+          "height": 1365
+        }
+      ]
+    },
+    {
+      "slug": "thuy-duong-thai-thinh",
+      "title": "Thuỳ Dương & Thái Thịnh",
+      "driveId": "1zo_d7z6eZAK7lWakYJnLY9hkn94EFSol",
+      "photos": [
+        {
+          "id": "thuy-duong-thai-thinh-01-img-3151",
+          "driveId": "1XgfYzIgDJwMGw71iDZAFCebkNFknqqMy",
+          "originalName": "IMG_3151.JPG",
+          "title": "IMG_3151",
+          "albumSlug": "thuy-duong-thai-thinh",
+          "albumTitle": "Thuỳ Dương & Thái Thịnh",
+          "src": "/images/albums/thuy-duong-thai-thinh/01-img-3151.webp",
+          "width": 683,
+          "height": 1024
+        },
+        {
+          "id": "thuy-duong-thai-thinh-02-img-3152",
+          "driveId": "1wPnnod9TUm_3A7h_tDc9epYXFmy0eBMN",
+          "originalName": "IMG_3152.JPG",
+          "title": "IMG_3152",
+          "albumSlug": "thuy-duong-thai-thinh",
+          "albumTitle": "Thuỳ Dương & Thái Thịnh",
+          "src": "/images/albums/thuy-duong-thai-thinh/02-img-3152.webp",
+          "width": 683,
+          "height": 1024
+        },
+        {
+          "id": "thuy-duong-thai-thinh-03-img-3153",
+          "driveId": "1oxkXp230PGZ2HtwLQWZJi2ozxX8bcCao",
+          "originalName": "IMG_3153.JPG",
+          "title": "IMG_3153",
+          "albumSlug": "thuy-duong-thai-thinh",
+          "albumTitle": "Thuỳ Dương & Thái Thịnh",
+          "src": "/images/albums/thuy-duong-thai-thinh/03-img-3153.webp",
+          "width": 1501,
+          "height": 1001
+        },
+        {
+          "id": "thuy-duong-thai-thinh-04-img-3154",
+          "driveId": "1Wl7RnZWhUIxxDTsq8fJnPqO7VeYiDbYP",
+          "originalName": "IMG_3154.JPG",
+          "title": "IMG_3154",
+          "albumSlug": "thuy-duong-thai-thinh",
+          "albumTitle": "Thuỳ Dương & Thái Thịnh",
+          "src": "/images/albums/thuy-duong-thai-thinh/04-img-3154.webp",
+          "width": 683,
+          "height": 1024
+        }
+      ]
+    },
+    {
+      "slug": "tony-minh-hien",
+      "title": "Tony & Minh Hiền",
+      "driveId": "1Qgqtr6GRgST1n-qU5LVBoBUO12BYrkmd",
+      "photos": [
+        {
+          "id": "tony-minh-hien-01-602987557-898856749302990-7729839487102619930-n",
+          "driveId": "1OAjwnPqzgdoqUS6BCn08AQbpHInSO-wW",
+          "originalName": "602987557_898856749302990_7729839487102619930_n.jpg",
+          "title": "602987557_898856749302990_7729839487102619930_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/01-602987557-898856749302990-7729839487102619930-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-02-611175161-1231259578956683-5728996258573144272-n",
+          "driveId": "1G_n5-TNK2fmgZ7uzMyyu--e7_v4AHKAQ",
+          "originalName": "611175161_1231259578956683_5728996258573144272_n.jpg",
+          "title": "611175161_1231259578956683_5728996258573144272_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/02-611175161-1231259578956683-5728996258573144272-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-03-611178898-1231259538956687-4035174065274066307-n",
+          "driveId": "1K2SthO1ZOdC2p9vmmVQFuPkwH0WHkcDJ",
+          "originalName": "611178898_1231259538956687_4035174065274066307_n.jpg",
+          "title": "611178898_1231259538956687_4035174065274066307_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/03-611178898-1231259538956687-4035174065274066307-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-04-611357600-1231259608956680-8977426698203593986-n",
+          "driveId": "1A0fwT3ZoR2iYKrsUn-mwOEPgpEJcklnM",
+          "originalName": "611357600_1231259608956680_8977426698203593986_n.jpg",
+          "title": "611357600_1231259608956680_8977426698203593986_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/04-611357600-1231259608956680-8977426698203593986-n.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "tony-minh-hien-05-612170246-1231259542290020-6671577959275697803-n",
+          "driveId": "1IWBcxM1_iVJ2CLTL7r9L4KT--Yh5pu3E",
+          "originalName": "612170246_1231259542290020_6671577959275697803_n.jpg",
+          "title": "612170246_1231259542290020_6671577959275697803_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/05-612170246-1231259542290020-6671577959275697803-n.webp",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "id": "tony-minh-hien-06-612890810-1231259585623349-8757771930223504594-n",
+          "driveId": "1oarGhPsmjAmPiZeBsjecZzmq-G8JonbT",
+          "originalName": "612890810_1231259585623349_8757771930223504594_n.jpg",
+          "title": "612890810_1231259585623349_8757771930223504594_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/06-612890810-1231259585623349-8757771930223504594-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-07-613035185-1231259645623343-6150584923001101121-n",
+          "driveId": "1Yig4_p0DLaHUNVw66ztJlerclsqOm0Mm",
+          "originalName": "613035185_1231259645623343_6150584923001101121_n.jpg",
+          "title": "613035185_1231259645623343_6150584923001101121_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/07-613035185-1231259645623343-6150584923001101121-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-08-614312882-1231259492290025-6311020884680676954-n",
+          "driveId": "1vtjMgBJ1CWUUqR9ou3mM5dHEMDcUCylw",
+          "originalName": "614312882_1231259492290025_6311020884680676954_n.jpg",
+          "title": "614312882_1231259492290025_6311020884680676954_n",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/08-614312882-1231259492290025-6311020884680676954-n.webp",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "id": "tony-minh-hien-09-z7562665316469-60fc7787e96f5fcbf7c3c56101db3527",
+          "driveId": "1dud0bjOMheAEuKl-Ahl0N2LLVG2JQ2T4",
+          "originalName": "z7562665316469_60fc7787e96f5fcbf7c3c56101db3527.jpg",
+          "title": "z7562665316469_60fc7787e96f5fcbf7c3c56101db3527",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/09-z7562665316469-60fc7787e96f5fcbf7c3c56101db3527.webp",
+          "width": 1073,
+          "height": 1280
+        },
+        {
+          "id": "tony-minh-hien-10-z7562665327700-7a4a30ebcc7f09b46618a0a0d3002eb6",
+          "driveId": "1gzeTDsTfpJQSI6of0zpeCZjDxNHjLtq4",
+          "originalName": "z7562665327700_7a4a30ebcc7f09b46618a0a0d3002eb6.jpg",
+          "title": "z7562665327700_7a4a30ebcc7f09b46618a0a0d3002eb6",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/10-z7562665327700-7a4a30ebcc7f09b46618a0a0d3002eb6.webp",
+          "width": 1280,
+          "height": 854
+        },
+        {
+          "id": "tony-minh-hien-11-z7562665346949-967b8e7410e67963d5b765f27632e8e5",
+          "driveId": "1SpCuBMOGIjIcdyk_Gx_Cq0_BBbEhQzGX",
+          "originalName": "z7562665346949_967b8e7410e67963d5b765f27632e8e5.jpg",
+          "title": "z7562665346949_967b8e7410e67963d5b765f27632e8e5",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/11-z7562665346949-967b8e7410e67963d5b765f27632e8e5.webp",
+          "width": 853,
+          "height": 1280
+        },
+        {
+          "id": "tony-minh-hien-12-z7562665369617-bff3646fe3db6917cac7f6296dea32e9",
+          "driveId": "1djCOs3uqHgJLT5l1-OFihjYklYwzBQqq",
+          "originalName": "z7562665369617_bff3646fe3db6917cac7f6296dea32e9.jpg",
+          "title": "z7562665369617_bff3646fe3db6917cac7f6296dea32e9",
+          "albumSlug": "tony-minh-hien",
+          "albumTitle": "Tony & Minh Hiền",
+          "src": "/images/albums/tony-minh-hien/12-z7562665369617-bff3646fe3db6917cac7f6296dea32e9.webp",
+          "width": 854,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "tu-hy-hoang-phuc",
+      "title": "Từ Hy & Hoàng Phúc",
+      "driveId": "1BtPwSWzyjDiBilpBfNGjxz7_um4KQKeI",
+      "photos": [
+        {
+          "id": "tu-hy-hoang-phuc-01-897307727-1561424739339209-1085609527857906674-n",
+          "driveId": "1BJXvKpQ50HFo2YpajidJq-iJpT3C6Jd0",
+          "originalName": "897307727_1561424739339209_1085609527857906674_n.jpg",
+          "title": "897307727_1561424739339209_1085609527857906674_n",
+          "albumSlug": "tu-hy-hoang-phuc",
+          "albumTitle": "Từ Hy & Hoàng Phúc",
+          "src": "/images/albums/tu-hy-hoang-phuc/01-897307727-1561424739339209-1085609527857906674-n.webp",
+          "width": 1656,
+          "height": 2048
+        },
+        {
+          "id": "tu-hy-hoang-phuc-02-897307746-1561424756005874-8370894716227576795-n",
+          "driveId": "1kXjRUauo1jyrUSFS3D_M7QvgG_qoeBFC",
+          "originalName": "897307746_1561424756005874_8370894716227576795_n.jpg",
+          "title": "897307746_1561424756005874_8370894716227576795_n",
+          "albumSlug": "tu-hy-hoang-phuc",
+          "albumTitle": "Từ Hy & Hoàng Phúc",
+          "src": "/images/albums/tu-hy-hoang-phuc/02-897307746-1561424756005874-8370894716227576795-n.webp",
+          "width": 1635,
+          "height": 2048
+        },
+        {
+          "id": "tu-hy-hoang-phuc-03-897938011-1561424796005870-6430905286691650268-n",
+          "driveId": "1HyiDdeeW972qWBg-Jxc_z1Sd-4vIUF3K",
+          "originalName": "897938011_1561424796005870_6430905286691650268_n.jpg",
+          "title": "897938011_1561424796005870_6430905286691650268_n",
+          "albumSlug": "tu-hy-hoang-phuc",
+          "albumTitle": "Từ Hy & Hoàng Phúc",
+          "src": "/images/albums/tu-hy-hoang-phuc/03-897938011-1561424796005870-6430905286691650268-n.webp",
+          "width": 1701,
+          "height": 2048
+        },
+        {
+          "id": "tu-hy-hoang-phuc-04-899648853-1561424769339206-6152544827449668940-n",
+          "driveId": "1f1kYNz2oLA9xM30RzlTZpJjyKCHLZ7J_",
+          "originalName": "899648853_1561424769339206_6152544827449668940_n.jpg",
+          "title": "899648853_1561424769339206_6152544827449668940_n",
+          "albumSlug": "tu-hy-hoang-phuc",
+          "albumTitle": "Từ Hy & Hoàng Phúc",
+          "src": "/images/albums/tu-hy-hoang-phuc/04-899648853-1561424769339206-6152544827449668940-n.webp",
+          "width": 1337,
+          "height": 2048
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "01-1",
+      "driveId": "185y0wS5xvG-Ud7W21AYif9vqkNMUHDzU",
+      "originalName": "1. Lễ Vows full Tiếng anh",
+      "title": "1",
+      "src": "/images/video-thumbs/01-1.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/185y0wS5xvG-Ud7W21AYif9vqkNMUHDzU/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/01-1",
+      "duration": 83
+    },
+    {
+      "id": "02-10",
+      "driveId": "1awUPyw7fuWZxb9H7bsfhtXVWz8cY2xMa",
+      "originalName": "10. Lễ vu quy",
+      "title": "10",
+      "src": "/images/video-thumbs/02-10.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1awUPyw7fuWZxb9H7bsfhtXVWz8cY2xMa/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/02-10",
+      "duration": 146
+    },
+    {
+      "id": "03-11",
+      "driveId": "1WTtUjCEv4k6A6CfMaCjaoEX0kY_bSvpm",
+      "originalName": "11.Tung hoa cưới siêu vui",
+      "title": "11",
+      "src": "/images/video-thumbs/03-11.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1WTtUjCEv4k6A6CfMaCjaoEX0kY_bSvpm/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/03-11",
+      "duration": 57
+    },
+    {
+      "id": "04-12-gia-tien-song-ngu",
+      "driveId": "18JKCJABW_8Sw_hWp5Via_IpDgpx60I0c",
+      "originalName": "12. Gia tiên song ngữ.mov",
+      "title": "12. Gia tiên song ngữ",
+      "src": "/images/video-thumbs/04-12-gia-tien-song-ngu.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/18JKCJABW_8Sw_hWp5Via_IpDgpx60I0c/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/04-12-gia-tien-song-ngu",
+      "duration": 72
+    },
+    {
+      "id": "05-2-gia-tien-song-ngu",
+      "driveId": "1Iqfcbi6sojLfqf46a7sa0MZJYDIQvKHC",
+      "originalName": "2. Gia tiên song ngữ.mp4",
+      "title": "2. Gia tiên song ngữ",
+      "src": "/images/video-thumbs/05-2-gia-tien-song-ngu.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1Iqfcbi6sojLfqf46a7sa0MZJYDIQvKHC/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/05-2-gia-tien-song-ngu",
+      "duration": 70
+    },
+    {
+      "id": "06-3",
+      "driveId": "1lxf1F3GWYhFdsnrFWnimjco4FwjFq3E9",
+      "originalName": "3. Sự kiện cưới Sensation of i do",
+      "title": "3",
+      "src": "/images/video-thumbs/06-3.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1lxf1F3GWYhFdsnrFWnimjco4FwjFq3E9/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/06-3",
+      "duration": 123
+    },
+    {
+      "id": "07-4",
+      "driveId": "1Cg7NhBWGuZxJa8SdvU04YYdR88nAoZGR",
+      "originalName": "4. Recap I Sự kiện cưới White Palace",
+      "title": "4",
+      "src": "/images/video-thumbs/07-4.webp",
+      "width": 1920,
+      "height": 1080,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1Cg7NhBWGuZxJa8SdvU04YYdR88nAoZGR/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/07-4",
+      "duration": 230
+    },
+    {
+      "id": "08-5-le-tiec-toi",
+      "driveId": "1gCciEOidGPDefWG4Bm8kB079IUt_DvGB",
+      "originalName": "5. LỄ+TIỆC TỐI.mp4",
+      "title": "5. LỄ+TIỆC TỐI",
+      "src": "/images/video-thumbs/08-5-le-tiec-toi.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1gCciEOidGPDefWG4Bm8kB079IUt_DvGB/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/08-5-le-tiec-toi",
+      "duration": 126
+    },
+    {
+      "id": "09-6",
+      "driveId": "1CCRy283s-0GjwRvUfLzEgPXp5a0FUoNb",
+      "originalName": "6. Ai cúi thấp hơn chứng tỏ yêu nhiều hơn",
+      "title": "6",
+      "src": "/images/video-thumbs/09-6.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1CCRy283s-0GjwRvUfLzEgPXp5a0FUoNb/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/09-6",
+      "duration": 73
+    },
+    {
+      "id": "10-7-chao-mung-song-ngu",
+      "driveId": "1dhzOYF3CFk-z-cnkInANwkmeLSoT0rZl",
+      "originalName": "7. Chào mừng Song ngữ.mp4",
+      "title": "7. Chào mừng Song ngữ",
+      "src": "/images/video-thumbs/10-7-chao-mung-song-ngu.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1dhzOYF3CFk-z-cnkInANwkmeLSoT0rZl/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/10-7-chao-mung-song-ngu",
+      "duration": 49
+    },
+    {
+      "id": "11-8-love-story-tony-minh-hien",
+      "driveId": "1e3pSxKX2uSkLAk1gYylhYiTw_n41fCkL",
+      "originalName": "8. Love Story Tony - Minh Hien.mp4",
+      "title": "8. Love Story Tony & Minh Hien",
+      "src": "/images/video-thumbs/11-8-love-story-tony-minh-hien.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1e3pSxKX2uSkLAk1gYylhYiTw_n41fCkL/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/11-8-love-story-tony-minh-hien",
+      "duration": 160
+    },
+    {
+      "id": "12-9-mathias-yen-phuong",
+      "driveId": "1LU17cmZ9D-CUky_KAQAirfxxOpUW0dLm",
+      "originalName": "9. Mathias - Yen Phuong.mp4",
+      "title": "9. Mathias & Yen Phuong",
+      "src": "/images/video-thumbs/12-9-mathias-yen-phuong.webp",
+      "width": 1920,
+      "height": 1080,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1LU17cmZ9D-CUky_KAQAirfxxOpUW0dLm/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/12-9-mathias-yen-phuong",
+      "duration": 248
+    },
+    {
+      "id": "13-game-am-nhac",
+      "driveId": "1U-Nwt5wx1Mv8solkpD09-8zveTS5q2ul",
+      "originalName": "Game Âm nhạc",
+      "title": "Game Âm nhạc",
+      "src": "/images/video-thumbs/13-game-am-nhac.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1U-Nwt5wx1Mv8solkpD09-8zveTS5q2ul/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/13-game-am-nhac",
+      "duration": 62
+    },
+    {
+      "id": "14-games-fan-cdcr",
+      "driveId": "1l2jJNzrkE_jBaYPduNaN_AD8e-saQzny",
+      "originalName": "Games Fan CDCR",
+      "title": "Games Fan CDCR",
+      "src": "/images/video-thumbs/14-games-fan-cdcr.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1l2jJNzrkE_jBaYPduNaN_AD8e-saQzny/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/14-games-fan-cdcr",
+      "duration": 57
+    },
+    {
+      "id": "15-gia-tien-tieng-anh",
+      "driveId": "1xsPcDsUVUenA2DPjCtyBfbvedNm11VlI",
+      "originalName": "Gia tiên tiếng anh.mp4",
+      "title": "Gia tiên tiếng anh",
+      "src": "/images/video-thumbs/15-gia-tien-tieng-anh.webp",
+      "width": 872,
+      "height": 480,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1xsPcDsUVUenA2DPjCtyBfbvedNm11VlI/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/15-gia-tien-tieng-anh",
+      "duration": 60
+    },
+    {
+      "id": "16-gia-tien-tieng-viet",
+      "driveId": "1HQpDU7M4BhUfssbG4aQgmG_o6kfSiF8R",
+      "originalName": "Gia tiên tiếng việt.mov",
+      "title": "Gia tiên tiếng việt",
+      "src": "/images/video-thumbs/16-gia-tien-tieng-viet.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1HQpDU7M4BhUfssbG4aQgmG_o6kfSiF8R/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/16-gia-tien-tieng-viet",
+      "duration": 90
+    },
+    {
+      "id": "17-ky-niem-ngay-cuoi-ba-me",
+      "driveId": "1MQBcyChOyYbRF30PMTEJfFxdqqAoryo0",
+      "originalName": "Kỷ niệm ngày cưới ba mẹ",
+      "title": "Kỷ niệm ngày cưới ba mẹ",
+      "src": "/images/video-thumbs/17-ky-niem-ngay-cuoi-ba-me.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1MQBcyChOyYbRF30PMTEJfFxdqqAoryo0/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/17-ky-niem-ngay-cuoi-ba-me",
+      "duration": 48
+    },
+    {
+      "id": "18-le-song-ngu-truyen-thong",
+      "driveId": "1Oia-5GWcHI2XBRSs3IPdDx1_tg-7BgEu",
+      "originalName": "Lễ song ngữ truyền thống",
+      "title": "Lễ song ngữ truyền thống",
+      "src": "/images/video-thumbs/18-le-song-ngu-truyen-thong.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1Oia-5GWcHI2XBRSs3IPdDx1_tg-7BgEu/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/18-le-song-ngu-truyen-thong",
+      "duration": 101
+    },
+    {
+      "id": "19-le-vow-tieng-anh",
+      "driveId": "1lkKCX9dwoQfccQxzY-F11D74yP7S5Vwa",
+      "originalName": "Lễ Vow tiếng Anh",
+      "title": "Lễ Vow tiếng Anh",
+      "src": "/images/video-thumbs/19-le-vow-tieng-anh.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1lkKCX9dwoQfccQxzY-F11D74yP7S5Vwa/preview",
+      "sourceFolder": "1. VIDEO DAN",
+      "videoSrc": "/api/video/19-le-vow-tieng-anh",
+      "duration": 136
+    },
+    {
+      "id": "duy-quynh-mitchell-01-quynh-mitchell",
+      "driveId": "1jlwfo9Ybt7pbqhCYImiK3Mo-3GwS3tg7",
+      "originalName": "Quỳnh - Mitchell.mp4",
+      "title": "Quỳnh & Mitchell",
+      "album": "Duy Quỳnh & Mitchell",
+      "src": "/images/video-thumbs/duy-quynh-mitchell-01-quynh-mitchell.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1jlwfo9Ybt7pbqhCYImiK3Mo-3GwS3tg7/preview",
+      "sourceFolder": "Duy Quỳnh - Mitchell",
+      "videoSrc": "/api/video/duy-quynh-mitchell-01-quynh-mitchell",
+      "duration": 21
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "01-cd-duy-quynh",
+      "driveId": "1zJ26O_BP2T8AFqP5GYDhYFHhchdJurnr",
+      "originalName": "CD Duy Quỳnh",
+      "title": "CD Duy Quỳnh",
+      "src": "/images/feedback/01-cd-duy-quynh.webp",
+      "width": 1587,
+      "height": 2245,
+      "isVideo": false,
+      "embedUrl": null
+    },
+    {
+      "id": "02-cd-quynh-chi",
+      "driveId": "1GG4qlNJLyYFnIUg14XZa0PQxg41N5rkd",
+      "originalName": "CD Quỳnh Chi.jpg",
+      "title": "CD Quỳnh Chi",
+      "src": "/images/feedback/02-cd-quynh-chi.webp",
+      "width": 1587,
+      "height": 2245,
+      "isVideo": false,
+      "embedUrl": null
+    },
+    {
+      "id": "03-cd-thanh-mai",
+      "driveId": "1u2xa-YcIOsfSe5HNyi3vAtZsK61AIcga",
+      "originalName": "CD Thanh Mai",
+      "title": "CD Thanh Mai",
+      "src": "/images/feedback/03-cd-thanh-mai.webp",
+      "width": 1587,
+      "height": 2245,
+      "isVideo": false,
+      "embedUrl": null
+    },
+    {
+      "id": "04-cd-thuy-hang",
+      "driveId": "1p0m47Ghah6cM3EUB92p0IZT5c-0AqXrZ",
+      "originalName": "CD Thúy Hằng",
+      "title": "CD Thúy Hằng",
+      "src": "/images/feedback/04-cd-thuy-hang.webp",
+      "width": 1587,
+      "height": 2245,
+      "isVideo": false,
+      "embedUrl": null
+    },
+    {
+      "id": "05-cd-trinh-nguyen",
+      "driveId": "1LoD563Li3YdyZPkGUA-Qe07BeJLuQoV5",
+      "originalName": "CD Trinh Nguyễn",
+      "title": "CD Trinh Nguyễn",
+      "src": "/images/feedback/05-cd-trinh-nguyen.webp",
+      "width": 1587,
+      "height": 2245,
+      "isVideo": false,
+      "embedUrl": null
+    },
+    {
+      "id": "06-chu-re-ozzy",
+      "driveId": "1Rxyf0MSCrekVnB_0j6sY6q1eCyyvX_fE",
+      "originalName": "Chú rể Ozzy",
+      "title": "Chú rể Ozzy",
+      "src": "/images/feedback/06-chu-re-ozzy.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1Rxyf0MSCrekVnB_0j6sY6q1eCyyvX_fE/preview",
+      "videoSrc": "/api/video/06-chu-re-ozzy",
+      "duration": 36
+    },
+    {
+      "id": "07-feedback-cd",
+      "driveId": "1fj6RJa-t9bTc72dORju8ImW8-n1BqAl4",
+      "originalName": "Feedback CD.mov",
+      "title": "Feedback CD",
+      "src": "/images/feedback/07-feedback-cd.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://drive.google.com/file/d/1fj6RJa-t9bTc72dORju8ImW8-n1BqAl4/preview",
+      "videoSrc": "/api/video/07-feedback-cd",
+      "duration": 30
+    }
+  ]
+}
