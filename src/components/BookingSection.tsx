@@ -7,16 +7,15 @@ import {
   Check,
   Copy,
   CreditCard,
-  ExternalLink,
   Heart,
-  MessageCircle,
   PenLine,
   Send,
   Sparkles,
   Users,
 } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { SITE_COPY, SOCIAL_LINKS } from "@/data/site-content";
+import { SocialIcon, SocialLinks } from "./SocialLinks";
+import { SITE_COPY, SOCIAL_ICONS, SOCIAL_LINKS } from "@/data/site-content";
 
 export function BookingSection() {
   const { locale, t } = useLanguage();
@@ -49,20 +48,20 @@ export function BookingSection() {
           })
           .join(", ")
       : locale === "vi"
-      ? "Chưa chọn cụ thể"
+      ? "ChÆ°a chá»n cá»¥ thá»ƒ"
       : "To be discussed";
 
   const summaryText =
     locale === "vi"
       ? [
-          "THÔNG TIN ĐẶT LỊCH MC QUỲNH NHƯ",
-          `Cô Dâu & Chú Rể: ${coupleNames || "Chưa điền"}`,
-          `Liên hệ: ${contactInfo || "Chưa điền"}`,
-          `Thể loại lễ: ${formattedTypes}`,
-          `Ngày, giờ & Địa điểm: ${dateVenue || "Chưa điền"}`,
-          `Số lượng khách dự kiến: ${guestCount || "Chưa điền"}`,
-          `Ngân sách dự chi: ${budget || "Thoải mái trao đổi"}`,
-          `Mong muốn đặc biệt: ${notes || "Không có"}`,
+          "THÃ”NG TIN Äáº¶T Lá»ŠCH MC QUá»²NH NHÆ¯",
+          `CÃ´ DÃ¢u & ChÃº Rá»ƒ: ${coupleNames || "ChÆ°a Ä‘iá»n"}`,
+          `LiÃªn há»‡: ${contactInfo || "ChÆ°a Ä‘iá»n"}`,
+          `Thá»ƒ loáº¡i lá»…: ${formattedTypes}`,
+          `NgÃ y, giá» & Äá»‹a Ä‘iá»ƒm: ${dateVenue || "ChÆ°a Ä‘iá»n"}`,
+          `Sá»‘ lÆ°á»£ng khÃ¡ch dá»± kiáº¿n: ${guestCount || "ChÆ°a Ä‘iá»n"}`,
+          `NgÃ¢n sÃ¡ch dá»± chi: ${budget || "Thoáº£i mÃ¡i trao Ä‘á»•i"}`,
+          `Mong muá»‘n Ä‘áº·c biá»‡t: ${notes || "KhÃ´ng cÃ³"}`,
         ].join("\n")
       : [
           "WEDDING HOST INQUIRY FOR MC QUYNH NHU",
@@ -137,44 +136,11 @@ export function BookingSection() {
             {t(SITE_COPY.bookingSection.socialTitle)}
           </p>
 
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={SOCIAL_LINKS.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2F4A3B] hover:bg-[#789575] text-[#FFFDF6] text-xs sm:text-sm transition"
-            >
-              <span>Facebook</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.messenger}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2F4A3B] hover:bg-[#789575] text-[#FFFDF6] text-xs sm:text-sm transition"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>Messenger</span>
-            </a>
-            <a
-              href={SOCIAL_LINKS.tiktok}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2F4A3B] hover:bg-[#789575] text-[#FFFDF6] text-xs sm:text-sm transition"
-            >
-              <span>TikTok</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2F4A3B] hover:bg-[#789575] text-[#FFFDF6] text-xs sm:text-sm transition"
-            >
-              <span>YouTube</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <SocialLinks
+            exclude={["tiktok"]}
+            iconClassName="w-8 h-8"
+            linkClassName="gap-3 pl-2 pr-5 py-2 rounded-full bg-[#FFFDF6] hover:bg-[#E5E8CE] text-[#1E352A] text-sm sm:text-base font-medium shadow-md transition"
+          />
         </div>
       </div>
 
@@ -220,18 +186,18 @@ export function BookingSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#789575] hover:bg-[#5c7a59] text-[#FFFDF6] text-xs sm:text-sm font-medium transition"
               >
-                <MessageCircle className="w-4 h-4" />
+                <SocialIcon src={SOCIAL_ICONS.messenger} className="w-6 h-6" />
                 <span>{t(f.sendMessenger)}</span>
               </a>
 
               <a
-                href={SOCIAL_LINKS.facebook}
+                href={SOCIAL_LINKS.zalo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#789575] text-[#1E352A] hover:bg-[#F5F1E6] text-xs sm:text-sm font-medium transition"
               >
-                <span>{t(f.sendFacebook)}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <SocialIcon src={SOCIAL_ICONS.zalo} className="w-6 h-6" />
+                <span>{t(f.sendZalo)}</span>
               </a>
 
               <button

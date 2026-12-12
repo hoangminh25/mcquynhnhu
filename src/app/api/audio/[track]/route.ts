@@ -5,7 +5,11 @@ import type { NextRequest } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const AUDIO_PATH = path.join(process.cwd(), "public", "audio", "perfect.mp3");
+// Whitelist of playlist tracks served from public/audio
+const TRACK_FILES = new Map<string, string>([
+  ["its-you", "its-you.mp3"],
+  ["perfect", "perfect.mp3"],
+]);
 
 function streamFileRange(filePath: string, start: number, end: number) {
   let fileStream: fs.ReadStream | null = null;
@@ -42,7 +46,16 @@ function streamFileRange(filePath: string, start: number, end: number) {
   });
 }
 
-function handleAudioRequest(request: NextRequest, includeBody: boolean) {
+function handleAudioRequest(
+  request: NextRequest,
+  track: string,
+  includeBody: boolean
+) {
+  const fileName = TRACK_FILES.get(track);
+  if (!fileName) {
+    return new Response("Audio not found", { status: 404 });
+  }
+  const AUDIO_PATH = path.join(process.cwd(), "public", "audio", fileName);
   if (!fs.existsSync(AUDIO_PATH)) {
     return new Response("Audio not found", { status: 404 });
   }
@@ -122,10 +135,18 @@ function handleAudioRequest(request: NextRequest, includeBody: boolean) {
   );
 }
 
-export async function GET(request: NextRequest) {
-  return handleAudioRequest(request, true);
+export async function GET(
+  request: NextRequest,
+  context: { params: Promise<{ track: string }> }
+) {
+  const { track } = await context.params;
+  return handleAudioRequest(request, track, true);
 }
 
-export async function HEAD(request: NextRequest) {
-  return handleAudioRequest(request, false);
+export async function HEAD(
+  request: NextRequest,
+  context: { params: Promise<{ track: string }> }
+) {
+  const { track } = await context.params;
+  return handleAudioRequest(request, track, false);
 }

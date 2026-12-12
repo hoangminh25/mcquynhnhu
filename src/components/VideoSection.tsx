@@ -11,13 +11,15 @@ import {
 
 export function VideoSection() {
   const { locale, t } = useLanguage();
-  const [category, setCategory] = useState<string>("all");
+  const [category, setCategory] = useState<string>(
+    SITE_COPY.videoSection.tabs[0].id
+  );
   const [activeVideo, setActiveVideo] = useState<CuratedVideo | null>(null);
 
-  const filteredVideos = useMemo(() => {
-    if (category === "all") return ALL_VIDEOS;
-    return ALL_VIDEOS.filter((v) => v.category === category);
-  }, [category]);
+  const filteredVideos = useMemo(
+    () => ALL_VIDEOS.filter((v) => v.category === category),
+    [category]
+  );
 
   useEffect(() => {
     if (!activeVideo) return;

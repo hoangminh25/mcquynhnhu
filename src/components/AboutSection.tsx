@@ -13,7 +13,7 @@ import {
 export function AboutSection() {
   const { t } = useLanguage();
   const featurePortrait =
-    EDITORIAL_PORTRAITS.find((p) => p.id === "editorial-img-0673") ??
+    EDITORIAL_PORTRAITS.find((p) => p.id === "img-3311") ??
     EDITORIAL_PORTRAITS[0];
 
   const icons = [Heart, Globe2, CalendarCheck2];
@@ -23,21 +23,6 @@ export function AboutSection() {
       id="about"
       className="relative w-full bg-[#F5F1E6] text-[#1E352A] overflow-hidden"
     >
-      {/* Full-Bleed Unobstructed Brand Cover Showcase */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.8 }}
-        className="w-full overflow-hidden"
-      >
-        <img
-          src={BRAND_ASSETS.coverHero}
-          alt="Quỳnh Như Bilingual Wedding Host Chạm vào cảm xúc Kết nối đa nền văn hóa"
-          className="w-full h-auto block rounded-none border-0"
-        />
-      </motion.div>
-
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center">
         {/* Left: Single natural-aspect uncropped full-bleed portrait (head & dress 100% intact) */}
         <motion.div

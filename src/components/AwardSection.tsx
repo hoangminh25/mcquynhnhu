@@ -37,17 +37,6 @@ export function AwardSection() {
             <p className="mt-5 text-base sm:text-lg text-[#E5E8CE]/90 leading-relaxed text-pretty max-w-xl">
               {t(SITE_COPY.award.description)}
             </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {SITE_COPY.award.highlights.map((item) => (
-                <span
-                  key={item.en}
-                  className="px-4 py-2 rounded-full bg-[#789575]/30 border border-[#E5E8CE]/25 text-xs sm:text-sm text-[#FFFDF6] whitespace-nowrap"
-                >
-                  {t(item)}
-                </span>
-              ))}
-            </div>
           </motion.div>
         </div>
 

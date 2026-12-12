@@ -4,15 +4,12 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { BRAND_ASSETS } from "@/data/site-content";
-import { SparkleCanvas } from "@/components/SparkleCanvas";
 
 export default function NotFound() {
   const { locale } = useLanguage();
 
   return (
     <main className="relative min-h-screen w-full bg-[#F5F1E6] text-[#1E352A] flex flex-col items-center justify-center px-6 text-center overflow-hidden">
-      <SparkleCanvas />
-
       <div className="relative z-10 max-w-xl flex flex-col items-center">
         <img
           src={BRAND_ASSETS.logoColor}

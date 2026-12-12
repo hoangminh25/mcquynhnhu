@@ -20,8 +20,8 @@ export function Navbar() {
   const navItems = [
     { href: "#about", label: SITE_COPY.nav.about },
     { href: "#services", label: SITE_COPY.nav.services },
-    { href: "#gallery", label: SITE_COPY.nav.gallery },
     { href: "#videos", label: SITE_COPY.nav.videos },
+    { href: "#gallery", label: SITE_COPY.nav.gallery },
     { href: "#feedback", label: SITE_COPY.nav.feedback },
   ];
 

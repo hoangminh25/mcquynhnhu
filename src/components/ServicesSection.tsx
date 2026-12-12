@@ -4,49 +4,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { SITE_COPY, WEDDING_SERVICES, type WeddingService } from "@/data/site-content";
-
-type ServicePhoto = WeddingService["photos"][number];
-
-function splitBalancedColumns(photos: ServicePhoto[]): [ServicePhoto[], ServicePhoto[]] {
-  const n = photos.length;
-  if (n <= 1) return [photos, []];
-  if (n === 2) return [[photos[0]], [photos[1]]];
-
-  const totalHeight = photos.reduce(
-    (sum, p) => sum + p.height / Math.max(p.width, 1),
-    0
-  );
-  let bestMask = 1;
-  let bestDiff = Infinity;
-
-  const limit = 1 << n;
-  for (let mask = 1; mask < limit - 1; mask += 2) {
-    let col1Height = 0;
-    for (let i = 0; i < n; i += 1) {
-      if ((mask & (1 << i)) !== 0) {
-        const p = photos[i];
-        col1Height += p.height / Math.max(p.width, 1);
-      }
-    }
-    const diff = Math.abs(totalHeight - 2 * col1Height);
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      bestMask = mask;
-    }
-  }
-
-  const col1: ServicePhoto[] = [];
-  const col2: ServicePhoto[] = [];
-  for (let i = 0; i < n; i += 1) {
-    if ((bestMask & (1 << i)) !== 0) {
-      col1.push(photos[i]);
-    } else {
-      col2.push(photos[i]);
-    }
-  }
-  return [col1, col2];
-}
+import { PhotoMarquee } from "./PhotoMarquee";
+import { SITE_COPY, WEDDING_SERVICES } from "@/data/site-content";
 
 export function ServicesSection() {
   const { t } = useLanguage();
@@ -66,7 +25,7 @@ export function ServicesSection() {
         </div>
       </div>
 
-      {/* 4 Full-Bleed Alternating Service Bands */}
+      {/* Alternating service bands */}
       {WEDDING_SERVICES.map((service, idx) => {
         const isReversed = idx % 2 === 1;
         const themeClasses =
@@ -82,7 +41,6 @@ export function ServicesSection() {
           service.theme === "forest"
             ? "text-[#F5F1E6]/90"
             : "text-[#2F4A3B]";
-        const [col1, col2] = splitBalancedColumns(service.photos);
 
         return (
           <div
@@ -131,35 +89,22 @@ export function ServicesSection() {
               </div>
             </motion.div>
 
-            {/* Flush uncropped natural-aspect 2-column vertical flex stacks (zero clipping, zero frames) */}
+            {/* Running polaroid strip of this service's photos */}
             <div
-              className={`lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-[2px] items-start ${
-                service.theme === "forest" ? "bg-[#2F4A3B]" : "bg-[#EDE6D6]"
-              } ${isReversed ? "lg:order-1" : "lg:order-2"}`}
+              className={`lg:col-span-7 min-w-0 flex items-center pb-8 lg:py-10 ${
+                isReversed ? "lg:order-1" : "lg:order-2"
+              }`}
             >
-              {[col1, col2].map((colPhotos, colIdx) => (
-                <div key={colIdx} className="flex flex-col gap-[2px]">
-                  {colPhotos.map((photo, pIdx) => (
-                    <motion.div
-                      key={photo.src}
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.7, delay: (colIdx * 2 + pIdx) * 0.08 }}
-                      className="relative w-full overflow-hidden"
-                    >
-                      <img
-                        src={photo.src}
-                        alt={t(photo.alt)}
-                        width={photo.width}
-                        height={photo.height}
-                        loading="lazy"
-                        className="w-full h-auto block rounded-none border-0 transition-transform duration-700 hover:scale-[1.03]"
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-              ))}
+              <PhotoMarquee
+                direction={isReversed ? "right" : "left"}
+                tiltOffset={idx}
+                photos={service.photos.map((photo) => ({
+                  key: photo.src,
+                  src: photo.src,
+                  alt: t(photo.alt),
+                }))}
+                cardClassName="w-48 sm:w-60 lg:w-64"
+              />
             </div>
           </div>
         );

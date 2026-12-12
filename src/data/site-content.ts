@@ -56,15 +56,6 @@ export interface CuratedFeedback extends ManifestFeedback {
   videoSrc: string | null;
 }
 
-export interface CuratedPartner {
-  id: string;
-  name: string;
-  src: string;
-  width: number;
-  height: number;
-  isWhiteOnTransparent?: boolean;
-}
-
 export interface CuratedAlbum {
   slug: string;
   title: LocalizedText;
@@ -73,14 +64,29 @@ export interface CuratedAlbum {
 }
 
 export const SOCIAL_LINKS = {
-  facebook: "https://www.facebook.com/mcquynhnhu2708/",
   tiktok: "https://www.tiktok.com/@nhuweddinghost",
-  youtube:
-    "https://www.youtube.com/watch?v=LqD-PvEsAbA&list=PLL80CTilTDc7XHgu0CVE8xOmc80G51VQF",
   messenger: "https://m.me/mcquynhnhu2708",
-  zaloSearch: "https://zalo.me/",
-  audioSrc: "/api/audio/perfect",
+  zalo: "https://zalo.me/0932627326",
 };
+
+export const SOCIAL_ICONS = {
+  messenger: "/images/social/messenger.png",
+  zalo: "/images/social/zalo.svg",
+  tiktok: "/images/social/tiktok.svg",
+};
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  src: string;
+}
+
+// Played in order, then loops back to the first track
+export const MUSIC_PLAYLIST: MusicTrack[] = [
+  { id: "its-you", title: "It's You", artist: "Sezairi", src: "/api/audio/its-you" },
+  { id: "perfect", title: "Perfect", artist: "Ed Sheeran", src: "/api/audio/perfect" },
+];
 
 export const BRAND_ASSETS = {
   coverHero:
@@ -104,7 +110,7 @@ export const AWARD_ASSET = manifest.awardFeature;
 
 export const SITE_COPY = {
   nav: {
-    about: { vi: "Câu Chuyện", en: "About" },
+    about: { vi: "Về Như", en: "About" },
     services: { vi: "Dịch Vụ", en: "Services" },
     gallery: { vi: "Khoảnh Khắc", en: "Gallery" },
     videos: { vi: "Video Dẫn", en: "Showreel" },
@@ -207,11 +213,6 @@ export const SITE_COPY = {
       vi: "Được vinh danh tại cuộc thi Vietnam Wedding Host 2026 do Maison VH tổ chức là nguồn động lực để Quỳnh Như tiếp tục giữ vững sự chỉn chu trong từng kịch bản song ngữ, trân trọng từng nghi thức gia đình và truyền trọn năng lượng tích cực đến mọi khách mời.",
       en: "Honored among the Top 3 and as 1st Runner Up at Vietnam Wedding Host 2026 by Maison VH, Quynh Nhu continues bringing heartfelt storytelling, bilingual precision, and joyful warmth to every celebration.",
     },
-    highlights: [
-      { vi: "Top 3 chung cuộc", en: "Top 3 Grand Finalist" },
-      { vi: "Á Quân năm 2026", en: "2026 Runner Up Title" },
-      { vi: "Chứng nhận từ Maison VH", en: "Presented by Maison VH" },
-    ],
   },
   servicesSection: {
     eyebrow: { vi: "Dịch Vụ Đồng Hành", en: "Wedding Hosting Services" },
@@ -221,17 +222,15 @@ export const SITE_COPY = {
     },
   },
   gallerySection: {
-    eyebrow: { vi: "Khoảnh Khắc Trọn Vẹn", en: "Full Bleed Visual Archive" },
+    eyebrow: { vi: "Khoảnh Khắc", en: "Moments" },
     heading: {
-      vi: "Trọn bộ album tiệc cưới và chân dung",
-      en: "Every Wedding Celebration & Editorial Portrait",
+      vi: "Khoảnh khắc trọn vẹn cùng Dâu Rể",
+      en: "Moments Shared With My Couples",
     },
     subtitle: {
-      vi: "Toàn bộ hình ảnh thực tế không cắt khung, ghi lại trọn vẹn khoảnh khắc tại các lễ đường, tiệc ngoài trời và lễ gia tiên.",
-      en: "Edge to edge photography capturing every heartfelt ceremony, intimate vow, and joyful celebration.",
+      vi: "Những nụ cười, giọt nước mắt hạnh phúc và niềm vui sẻ chia tại lễ đường, tiệc ngoài trời và lễ gia tiên.",
+      en: "Smiles, happy tears and shared joy from vows, garden parties and tea ceremonies.",
     },
-    allTab: { vi: "Tất cả hình ảnh", en: "All Photos" },
-    editorialTab: { vi: "Chân dung & Sự kiện", en: "Editorial Portraits" },
   },
   videoSection: {
     eyebrow: { vi: "Video Thực Tế", en: "Live Hosting Reels" },
@@ -244,32 +243,26 @@ export const SITE_COPY = {
       en: "Watch all 20 live ceremony reels covering English vows, bilingual tea ceremonies, ballroom receptions, and lively after parties.",
     },
     tabs: [
-      { id: "all", label: { vi: "Tất cả (20)", en: "All Reels (20)" } },
-      { id: "vows", label: { vi: "Lễ Vows & Nghi Lễ", en: "Vows & Ceremonies" } },
-      { id: "gia_tien", label: { vi: "Lễ Gia Tiên", en: "Tea Ceremonies" } },
-      { id: "reception", label: { vi: "Tiệc Tối & Ballroom", en: "Ballroom & Receptions" } },
-      { id: "gameshow", label: { vi: "Gameshow & Tung Hoa", en: "Gameshows & Party" } },
+      { id: "vows", label: { vi: "Lễ Vows", en: "Vows Ceremony" } },
+      { id: "reception", label: { vi: "Tiệc cưới & Ballroom", en: "Wedding & Ballroom" } },
+      { id: "gameshow", label: { vi: "Games - After Party", en: "Games & After Party" } },
+      { id: "gia_tien", label: { vi: "Lễ Gia Tiên", en: "Tea Ceremony" } },
     ],
   },
   feedbackSection: {
-    eyebrow: { vi: "Tình Cảm Từ Dâu Rể", en: "Words From My Couples" },
+    eyebrow: { vi: "Feedback & Lời Cảm Ơn", en: "Feedback & Thank You Notes" },
     heading: {
-      vi: "Những tin nhắn và chia sẻ chân thành sau ngày cưới",
-      en: "Heartfelt Messages & Video Reflections After the Big Day",
+      vi: "Những tin nhắn chân thành",
+      en: "Heartfelt messages",
     },
-    subtitle: {
-      vi: "Niềm tin của hai bên gia đình cùng nụ cười rạng rỡ của cô dâu, chú rể và khách mời chính là thước đo quý giá nhất.",
-      en: "Real messages and video testimonials shared by Vietnamese and international couples and their loved ones.",
+    headingAccent: {
+      vi: "Dâu Rể gửi lại.",
+      en: "from my couples.",
     },
-    watchVideo: { vi: "Xem Video Feedback", en: "Watch Video Testimonial" },
+    watchVideo: { vi: "Phát video", en: "Play video" },
+    prevSlide: { vi: "Ảnh trước", en: "Previous" },
+    nextSlide: { vi: "Ảnh tiếp theo", en: "Next" },
     zoomCard: { vi: "Phóng lớn tin nhắn", en: "View Full Message" },
-  },
-  brandsSection: {
-    eyebrow: { vi: "Thương Hiệu Đồng Hành", en: "Corporate Trust & Collaborations" },
-    heading: {
-      vi: "Những nhãn hàng lớn đã tin tưởng hợp tác",
-      en: "Brands That Have Collaborated With Quynh Nhu",
-    },
   },
   bookingSection: {
     eyebrow: { vi: "Kết Nối & Đặt Lịch", en: "Availability & Inquiry" },
@@ -360,13 +353,13 @@ export const SITE_COPY = {
         en: "Your inquiry brief is ready!",
       },
       successDesc: {
-        vi: "Nhấn sao chép nội dung dưới đây và gửi thẳng qua Messenger Facebook hoặc Zalo để Quỳnh Như kiểm tra lịch trống ngay cho hai bạn.",
+        vi: "Nhấn sao chép nội dung dưới đây và gửi thẳng qua Messenger hoặc Zalo để Quỳnh Như kiểm tra lịch trống ngay cho hai bạn.",
         en: "Copy your formatted inquiry below and send it straight to Quynh Nhu on Messenger or Zalo to confirm availability.",
       },
       copyBtn: { vi: "Sao chép nội dung", en: "Copy Inquiry Text" },
       copiedBtn: { vi: "Đã sao chép!", en: "Copied!" },
       sendMessenger: { vi: "Gửi qua Messenger", en: "Send via Messenger" },
-      sendFacebook: { vi: "Mở trang Facebook", en: "Open Facebook Page" },
+      sendZalo: { vi: "Gửi qua Zalo", en: "Send via Zalo" },
       resetBtn: { vi: "Chỉnh sửa lại thông tin", en: "Edit Details" },
     },
   },
@@ -422,29 +415,6 @@ export const EDITORIAL_PORTRAITS: ManifestPhoto[] = [
     width: 2000,
     height: 2000,
   },
-];
-
-export const PARTNER_LOGOS: CuratedPartner[] = [
-  { id: "heineken", name: "Heineken", src: "/images/partners-hq/heineken.svg", width: 512, height: 123 },
-  { id: "aeon", name: "AEON", src: "/images/partners-hq/aeon.svg", width: 512, height: 180 },
-  { id: "asahi", name: "Asahi", src: "/images/partners-hq/asahi.svg", width: 512, height: 200 },
-  { id: "asics", name: "ASICS", src: "/images/partners-hq/asics.svg", width: 512, height: 180 },
-  { id: "aia", name: "AIA Vitality", src: "/images/partners-hq/aia.svg", width: 320, height: 120 },
-  { id: "bosch", name: "Bosch", src: "/images/partners-hq/bosch.svg", width: 512, height: 140 },
-  { id: "corteva", name: "Corteva Agriscience", src: "/images/partners-hq/corteva.svg", width: 512, height: 120 },
-  { id: "dyson", name: "Dyson", src: "/images/partners-hq/dyson.svg", width: 512, height: 195 },
-  { id: "home-credit", name: "Home Credit", src: "/images/partners-hq/home-credit.svg", width: 512, height: 180 },
-  { id: "vinfast", name: "VinFast", src: "/images/partners-hq/vinfast.svg", width: 512, height: 115 },
-  { id: "drcom", name: "drcom", src: "/images/partners-hq/drcom.svg", width: 320, height: 180 },
-  { id: "kkv", name: "KKV", src: "/images/partners-hq/kkv.png", width: 512, height: 204 },
-  { id: "lg", name: "LG Electronics", src: "/images/partners-hq/lg.svg", width: 512, height: 235 },
-  { id: "toyota", name: "Toyota", src: "/images/partners-hq/toyota.svg", width: 512, height: 370 },
-  { id: "made-with-care-nz", name: "Made With Care New Zealand", src: "/images/partners-hq/made-with-care-nz.png", width: 697, height: 607 },
-  { id: "mitsubishi", name: "Mitsubishi Electric", src: "/images/partners-hq/mitsubishi-electric.svg", width: 512, height: 156 },
-  { id: "philips", name: "Philips", src: "/images/partners-hq/philips.svg", width: 512, height: 95 },
-  { id: "skoda", name: "Skoda", src: "/images/partners-hq/skoda.svg", width: 512, height: 288 },
-  { id: "vietcombank", name: "Vietcombank", src: "/images/partners-hq/vietcombank.svg", width: 512, height: 174 },
-  { id: "yadea", name: "Yadea", src: "/images/partners-hq/yadea.svg", width: 512, height: 512 },
 ];
 
 const ALBUM_META: Record<

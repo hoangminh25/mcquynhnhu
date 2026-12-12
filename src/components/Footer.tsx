@@ -2,9 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { BRAND_ASSETS, SITE_COPY, SOCIAL_LINKS } from "@/data/site-content";
+import { SocialLinks } from "./SocialLinks";
+import { BRAND_ASSETS, SITE_COPY } from "@/data/site-content";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -36,35 +36,11 @@ export function Footer() {
             {t(SITE_COPY.footer.policyLink)}
           </Link>
 
-          <a
-            href={SOCIAL_LINKS.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#FFFDF6] transition"
-          >
-            <span>Facebook</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-
-          <a
-            href={SOCIAL_LINKS.tiktok}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#FFFDF6] transition"
-          >
-            <span>TikTok</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-
-          <a
-            href={SOCIAL_LINKS.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#FFFDF6] transition"
-          >
-            <span>YouTube</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
+          <SocialLinks
+            className="gap-5"
+            linkClassName="hover:text-[#FFFDF6] transition"
+            iconClassName="w-5 h-5"
+          />
         </div>
       </div>
     </footer>

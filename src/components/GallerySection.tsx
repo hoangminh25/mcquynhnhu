@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, X } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
+import { PhotoMarquee } from "./PhotoMarquee";
 import {
   CURATED_ALBUMS,
   EDITORIAL_PORTRAITS,
@@ -16,12 +17,10 @@ interface GalleryItem {
   height: number;
   captionVi: string;
   captionEn: string;
-  groupSlug: string;
 }
 
 export function GallerySection() {
   const { locale, t } = useLanguage();
-  const [activeFilter, setActiveFilter] = useState<string>("all");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const allItems = useMemo<GalleryItem[]>(() => {
@@ -33,7 +32,6 @@ export function GallerySection() {
         height: photo.height,
         captionVi: `${album.title.vi} (${idx + 1})`,
         captionEn: `${album.title.en} (${idx + 1})`,
-        groupSlug: album.slug,
       }))
     );
     const portraitItems = EDITORIAL_PORTRAITS.map((p, idx) => ({
@@ -43,27 +41,37 @@ export function GallerySection() {
       height: p.height,
       captionVi: `Chân dung MC Quỳnh Như (${idx + 1})`,
       captionEn: `Editorial Portrait Quynh Nhu (${idx + 1})`,
-      groupSlug: "editorial",
     }));
-    return [...albumItems, ...portraitItems];
+    // Interleave albums so neighbouring cards come from different weddings
+    const mixed: GalleryItem[] = [];
+    const pools = [albumItems, portraitItems];
+    const step = Math.max(1, Math.round(albumItems.length / portraitItems.length));
+    let a = 0;
+    let p = 0;
+    while (a < pools[0].length || p < pools[1].length) {
+      for (let k = 0; k < step && a < pools[0].length; k++) mixed.push(pools[0][a++]);
+      if (p < pools[1].length) mixed.push(pools[1][p++]);
+    }
+    return mixed;
   }, []);
 
-  const visibleItems = useMemo(() => {
-    if (activeFilter === "all") return allItems;
-    return allItems.filter((item) => item.groupSlug === activeFilter);
-  }, [activeFilter, allItems]);
+  // Two rows running in opposite directions
+  const rows = useMemo(() => {
+    const top: { item: GalleryItem; idx: number }[] = [];
+    const bottom: { item: GalleryItem; idx: number }[] = [];
+    allItems.forEach((item, idx) => (idx % 2 === 0 ? top : bottom).push({ item, idx }));
+    return [top, bottom];
+  }, [allItems]);
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
   const prevPhoto = useCallback(() => {
     setLightboxIdx((idx) =>
-      idx === null ? null : (idx - 1 + visibleItems.length) % visibleItems.length
+      idx === null ? null : (idx - 1 + allItems.length) % allItems.length
     );
-  }, [visibleItems.length]);
+  }, [allItems.length]);
   const nextPhoto = useCallback(() => {
-    setLightboxIdx((idx) =>
-      idx === null ? null : (idx + 1) % visibleItems.length
-    );
-  }, [visibleItems.length]);
+    setLightboxIdx((idx) => (idx === null ? null : (idx + 1) % allItems.length));
+  }, [allItems.length]);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -76,31 +84,11 @@ export function GallerySection() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lightboxIdx, closeLightbox, prevPhoto, nextPhoto]);
 
-  const filterTabs = [
-    {
-      slug: "all",
-      labelVi: `${SITE_COPY.gallerySection.allTab.vi} (${allItems.length})`,
-      labelEn: `${SITE_COPY.gallerySection.allTab.en} (${allItems.length})`,
-    },
-    ...CURATED_ALBUMS.map((a) => ({
-      slug: a.slug,
-      labelVi: `${a.title.vi} (${a.photos.length})`,
-      labelEn: `${a.title.en} (${a.photos.length})`,
-    })),
-    {
-      slug: "editorial",
-      labelVi: `${SITE_COPY.gallerySection.editorialTab.vi} (${EDITORIAL_PORTRAITS.length})`,
-      labelEn: `${SITE_COPY.gallerySection.editorialTab.en} (${EDITORIAL_PORTRAITS.length})`,
-    },
-  ];
-
-  const currentItem =
-    lightboxIdx !== null ? visibleItems[lightboxIdx] ?? null : null;
+  const currentItem = lightboxIdx !== null ? allItems[lightboxIdx] ?? null : null;
 
   return (
-    <section id="gallery" className="w-full bg-[#F5F1E6] text-[#1E352A]">
-      {/* Header & Album Filter Tabs */}
-      <div className="w-full px-5 sm:px-10 lg:px-16 pt-16 pb-10 text-center">
+    <section id="gallery" className="w-full bg-[#F5F1E6] text-[#1E352A] pb-20">
+      <div className="w-full px-5 sm:px-10 lg:px-16 pt-16 pb-6 text-center">
         <div className="max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#5c7a59] font-semibold mb-3">
             <Sparkles className="w-4 h-4" />
@@ -109,61 +97,26 @@ export function GallerySection() {
           <h2 className="font-editorial text-3xl sm:text-5xl lg:text-6xl font-semibold text-[#1E352A] leading-tight text-balance">
             {t(SITE_COPY.gallerySection.heading)}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#2F4A3B] mx-auto lg:whitespace-nowrap">
+          <p className="mt-4 text-sm sm:text-base text-[#2F4A3B] mx-auto max-w-2xl text-pretty">
             {t(SITE_COPY.gallerySection.subtitle)}
           </p>
         </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          {filterTabs.map((tab) => {
-            const active = activeFilter === tab.slug;
-            return (
-              <button
-                key={tab.slug}
-                type="button"
-                onClick={() => {
-                  setActiveFilter(tab.slug);
-                  setLightboxIdx(null);
-                }}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap ${
-                  active
-                    ? "bg-[#1E352A] text-[#FFFDF6] shadow-md"
-                    : "bg-[#EDE6D6] text-[#2F4A3B] hover:bg-[#E5E8CE]"
-                }`}
-              >
-                {locale === "vi" ? tab.labelVi : tab.labelEn}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* 100vw Full-Bleed Edge-to-Edge Masonry Wall (Zero borders, Zero rounded frames) */}
-      <div className="w-full columns-2 md:columns-3 lg:columns-4 gap-[2px] bg-[#E5E8CE]">
-        {visibleItems.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setLightboxIdx(idx)}
-            className="group relative block w-full mb-[2px] break-inside-avoid overflow-hidden rounded-none border-0 p-0 bg-[#1E352A] focus:outline-none cursor-zoom-in"
-          >
-            <img
-              src={item.src}
-              alt={locale === "vi" ? item.captionVi : item.captionEn}
-              width={item.width}
-              height={item.height}
-              loading="lazy"
-              className="w-full h-auto block rounded-none border-0 transition-transform duration-700 group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E352A]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 text-left pointer-events-none">
-              <span className="text-xs sm:text-sm font-medium text-[#FFFDF6] text-pretty">
-                {locale === "vi" ? item.captionVi : item.captionEn}
-              </span>
-              <ZoomIn className="w-4 h-4 text-[#E5E8CE] shrink-0 ml-2" />
-            </div>
-          </button>
-        ))}
-      </div>
+      {/* Running photo strips with faded edges */}
+      {rows.map((row, rowIdx) => (
+        <PhotoMarquee
+          key={rowIdx}
+          direction={rowIdx === 0 ? "left" : "right"}
+          tiltOffset={rowIdx}
+          photos={row.map(({ item }) => ({
+            key: item.id,
+            src: item.src,
+            alt: locale === "vi" ? item.captionVi : item.captionEn,
+          }))}
+          onPhotoClick={(i) => setLightboxIdx(row[i].idx)}
+        />
+      ))}
 
       {/* Full-Screen Lightbox */}
       {currentItem && (
@@ -208,7 +161,7 @@ export function GallerySection() {
                 {locale === "vi" ? currentItem.captionVi : currentItem.captionEn}
               </span>
               <span className="ml-3 text-[#E5E8CE]/75 text-xs">
-                {(lightboxIdx ?? 0) + 1} / {visibleItems.length}
+                {(lightboxIdx ?? 0) + 1} / {allItems.length}
               </span>
             </div>
           </div>

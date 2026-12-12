@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { SOCIAL_LINKS } from "@/data/site-content";
+import { MUSIC_PLAYLIST } from "@/data/site-content";
 
 function formatClock(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -18,11 +18,14 @@ export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const userPausedRef = useRef(false);
+  const autoAdvanceRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(263.4);
+  const [duration, setDuration] = useState(0);
+  const [trackIdx, setTrackIdx] = useState(0);
+  const track = MUSIC_PLAYLIST[trackIdx];
 
   const fadeToVolume = (targetVol: number) => {
     const audio = audioRef.current;
@@ -135,8 +138,7 @@ export function MusicPlayer() {
     >
       <audio
         ref={audioRef}
-        src={SOCIAL_LINKS.audioSrc}
-        loop
+        src={track.src}
         preload="auto"
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
@@ -147,13 +149,21 @@ export function MusicPlayer() {
         }}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={(e) => {
-          if (!userPausedRef.current) {
-            e.currentTarget.currentTime = 0;
+        onCanPlay={(e) => {
+          // Continue the playlist after a track change
+          if (autoAdvanceRef.current && !userPausedRef.current) {
+            autoAdvanceRef.current = false;
             e.currentTarget.play().catch(() => {});
-          } else {
-            setIsPlaying(false);
           }
+        }}
+        onEnded={() => {
+          if (userPausedRef.current) {
+            setIsPlaying(false);
+            return;
+          }
+          autoAdvanceRef.current = true;
+          setCurrentTime(0);
+          setTrackIdx((prev) => (prev + 1) % MUSIC_PLAYLIST.length);
         }}
       />
 
@@ -185,7 +195,7 @@ export function MusicPlayer() {
 
         <div className="flex items-center justify-between gap-2 mt-0.5">
           <span className="text-xs font-medium text-[#FFFDF6] whitespace-nowrap">
-            Perfect, <span className="whitespace-nowrap">Ed Sheeran</span>
+            {track.title}, <span className="whitespace-nowrap">{track.artist}</span>
           </span>
           <span
             aria-hidden="true"

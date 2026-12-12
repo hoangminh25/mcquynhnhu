@@ -4,15 +4,30 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
-import { CURATED_ALBUMS, SITE_COPY } from "@/data/site-content";
+import {
+  BRAND_ASSETS,
+  CURATED_ALBUMS,
+  SITE_COPY,
+} from "@/data/site-content";
 
-function pickAlbumPhoto(slug: string, idPrefix: string, alt: string) {
+interface HeroSlide {
+  src: string;
+  alt: string;
+  pos: string;
+}
+
+function pickAlbumPhoto(slug: string, idPrefix: string, alt: string): HeroSlide | null {
   const album = CURATED_ALBUMS.find((a) => a.slug === slug);
   const photo = album?.photos.find((p) => p.id.startsWith(`${slug}-${idPrefix}`));
   return photo ? { src: photo.src, alt, pos: "object-[center_20%]" } : null;
 }
 
-const HERO_SLIDES = [
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: BRAND_ASSETS.coverHero,
+    alt: "Quỳnh Như Bilingual Wedding Host, Chạm vào cảm xúc, Kết nối đa nền văn hoá",
+    pos: "object-center",
+  },
   pickAlbumPhoto(
     "su-kien-cuoi-white-palace",
     "10-img-2534",
@@ -38,11 +53,13 @@ const HERO_SLIDES = [
     "01-1",
     "Lễ gia tiên song ngữ Ozzy & Thuý Hằng"
   ),
-].filter((s): s is { src: string; alt: string; pos: string } => Boolean(s));
+].filter((s): s is HeroSlide => Boolean(s));
 
 export function HeroSection() {
   const { locale, t } = useLanguage();
   const [slideIndex, setSlideIndex] = useState(0);
+  const slide = HERO_SLIDES[slideIndex];
+
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -56,22 +73,22 @@ export function HeroSection() {
       id="top"
       className="relative w-full min-h-screen flex items-end overflow-hidden bg-[#1E352A]"
     >
-      {/* Full-bleed edge-to-edge crossfading backdrop */}
+      {/* Full-bleed crossfading backdrop */}
       <div className="absolute inset-0 w-full h-full">
         <AnimatePresence mode="sync">
           <motion.img
-            key={HERO_SLIDES[slideIndex].src}
-            src={HERO_SLIDES[slideIndex].src}
-            alt={HERO_SLIDES[slideIndex].alt}
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.4, ease: "easeOut" }}
-            className={`absolute inset-0 w-full h-full object-cover ${HERO_SLIDES[slideIndex].pos} animate-ken-burns rounded-none border-0`}
+            className={`absolute inset-0 w-full h-full object-cover ${slide.pos} animate-ken-burns rounded-none border-0`}
           />
         </AnimatePresence>
 
-        {/* Sunlit botanical champagne shimmer & dark contrast scrim for readable F-pattern typography */}
+        {/* Dark contrast scrim for readable typography */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#1E352A]/90 via-[#1E352A]/45 to-[#1E352A]/35"
@@ -80,21 +97,7 @@ export function HeroSection() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#1E352A]/85 via-[#1E352A]/40 to-transparent"
         />
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 left-1/4 w-[42vw] h-[42vw] rounded-full bg-[#E5E8CE]/20 blur-3xl pointer-events-none"
-        />
       </div>
-
-      {/* Sparkling ambient corner stars */}
-      <Sparkles
-        aria-hidden="true"
-        className="absolute top-28 right-8 sm:right-16 w-7 h-7 text-[#FFFDF6]/70 animate-twinkle pointer-events-none"
-      />
-      <Sparkles
-        aria-hidden="true"
-        className="hidden md:block absolute top-1/3 right-1/4 w-5 h-5 text-[#E5E8CE]/75 animate-twinkle pointer-events-none"
-      />
 
       {/* F-pattern hero foreground */}
       <div className="relative z-10 w-full px-5 sm:px-10 lg:px-16 pb-16 pt-32">
@@ -124,8 +127,8 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.16 }}
             className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#FFFDF6] leading-[1.05] text-balance"
           >
-            <span className="whitespace-nowrap">Quỳnh Như</span>{" "}
-            <span className="block sm:inline italic font-normal text-[#E5E8CE]">
+            <span className="block whitespace-nowrap">Quỳnh Như</span>
+            <span className="block italic font-normal text-[#E5E8CE]">
               Bilingual <span className="whitespace-nowrap">Wedding Host</span>
             </span>
           </motion.h1>
@@ -161,7 +164,7 @@ export function HeroSection() {
             </a>
           </motion.div>
 
-          {/* Clean stats bar separated by hairlines (zero middle dots or dashes) */}
+          {/* Stats bar separated by hairlines */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -189,11 +192,11 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Subtle slide dots */}
+      {/* Slide dots */}
       <div className="hidden sm:flex flex-col gap-2 absolute right-8 bottom-16 z-20">
-        {HERO_SLIDES.map((slide, idx) => (
+        {HERO_SLIDES.map((s, idx) => (
           <button
-            key={slide.src}
+            key={s.src}
             type="button"
             onClick={() => setSlideIndex(idx)}
             aria-label={`Slide ${idx + 1}`}
