@@ -40,6 +40,7 @@ export function Footer() {
             className="gap-5"
             linkClassName="hover:text-[#FFFDF6] transition"
             iconClassName="w-5 h-5"
+            exclude={["tiktok"]}
           />
         </div>
       </div>
