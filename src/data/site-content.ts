@@ -133,8 +133,8 @@ export const SITE_COPY = {
       en: "Touching hearts, Bridging cultures together.",
     },
     quote: {
-      vi: "Không khoảng cách, không rào cản ngôn ngữ, chỉ còn niềm vui trọn vẹn và cảm xúc chân thành.",
-      en: "No distance, no language barrier, just pure joy and genuine emotions.",
+      vi: "Chạm vào cảm xúc\nKết nối đa nền văn hóa",
+      en: "Touching hearts\nBridging cultures together",
     },
     stats: [
       {

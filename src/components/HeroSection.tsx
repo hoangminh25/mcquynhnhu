@@ -137,7 +137,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 text-lg sm:text-2xl font-editorial italic text-[#FFFDF6]/95 max-w-2xl leading-relaxed text-balance"
+            className="mt-5 text-lg sm:text-2xl font-editorial italic text-[#FFFDF6]/95 max-w-2xl leading-relaxed whitespace-pre-line"
           >
             &ldquo;{t(SITE_COPY.hero.quote)}&rdquo;
           </motion.p>
