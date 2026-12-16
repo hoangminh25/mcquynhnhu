@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { Play, Sparkles, X } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { ExternalLink, Play, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import {
   ALL_VIDEOS,
@@ -9,30 +9,111 @@ import {
   SITE_COPY,
 } from "@/data/site-content";
 
+function InlineReelCard({
+  vid,
+  isPlaying,
+  onPlay,
+  onEnded,
+  locale,
+  title,
+}: {
+  vid: CuratedVideo;
+  isPlaying: boolean;
+  onPlay: () => void;
+  onEnded: () => void;
+  locale: "vi" | "en";
+  title: string;
+}) {
+  const isPortrait = vid.height >= vid.width;
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className="relative aspect-[9/16] w-full max-w-[270px] sm:max-w-[290px] md:max-w-[300px] mx-auto rounded-[20px] md:rounded-[28px] overflow-hidden bg-[#14251D] border border-[#789575]/40 shadow-2xl hover:border-[#E5E8CE]/65 transition-all duration-500 group flex flex-col justify-center">
+        {isPlaying ? (
+          <video
+            key={vid.videoSrc}
+            src={vid.videoSrc}
+            poster={vid.src}
+            controls
+            autoPlay
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate"
+            onEnded={onEnded}
+            className={`w-full h-full relative z-10 outline-none ${
+              isPortrait ? "object-cover" : "object-contain bg-[#0F1C16]"
+            }`}
+          />
+        ) : (
+          <div className="absolute inset-0 z-0">
+            <img
+              src={vid.src}
+              alt={title}
+              width={vid.width}
+              height={vid.height}
+              loading="lazy"
+              className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#14251D]/85 via-transparent to-black/35" />
+
+            <button
+              type="button"
+              onClick={onPlay}
+              aria-label={title}
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer"
+            >
+              <span className="w-16 h-16 rounded-full bg-[#1E352A]/85 border-2 border-[#E5E8CE] flex items-center justify-center shadow-2xl group-hover:bg-[#789575] group-hover:border-[#FFFDF6] group-hover:scale-105 transition-all duration-300">
+                <Play className="w-7 h-7 text-[#E5E8CE] group-hover:text-[#FFFDF6] fill-current ml-0.5 transition-colors" />
+              </span>
+              <span className="text-xs uppercase tracking-[0.16em] text-[#FFFDF6] font-medium bg-[#14251D]/85 px-3.5 py-1.5 rounded-full border border-[#789575]/45 backdrop-blur-sm group-hover:border-[#E5E8CE]/60 transition-colors">
+                {locale === "vi" ? "Nhấn để xem clip" : "Tap to play clip"}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {vid.tiktokUrl && (
+          <a
+            href={vid.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={locale === "vi" ? "Mở video trên TikTok" : "Watch on TikTok"}
+            className="absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#14251D]/85 border border-[#789575]/45 text-[#E5E8CE] hover:text-[#FFFDF6] hover:border-[#E5E8CE] transition-all duration-300 text-[11px] font-medium shadow-md backdrop-blur-sm"
+          >
+            <span>TikTok</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
+      </div>
+
+      <div className="text-center mt-4 px-2 max-w-[300px]">
+        <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-[#FFFDF6] leading-snug text-balance">
+          {title}
+        </h3>
+      </div>
+    </div>
+  );
+}
+
 export function VideoSection() {
   const { locale, t } = useLanguage();
   const [category, setCategory] = useState<string>(
     SITE_COPY.videoSection.tabs[0].id
   );
-  const [activeVideo, setActiveVideo] = useState<CuratedVideo | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   const filteredVideos = useMemo(
-    () => ALL_VIDEOS.filter((v) => v.category === category),
+    () =>
+      ALL_VIDEOS.filter((v) => v.category === category).sort(
+        (a, b) => Number(Boolean(b.tiktokUrl)) - Number(Boolean(a.tiktokUrl))
+      ),
     [category]
   );
 
-  useEffect(() => {
-    if (!activeVideo) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveVideo(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeVideo]);
-
   return (
     <section id="videos" className="w-full bg-[#1E352A] text-[#F5F1E6]">
-      <div className="w-full px-5 sm:px-10 lg:px-16 pt-16 pb-10">
+      <div className="w-full px-5 sm:px-10 lg:px-16 pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#E5E8CE] font-semibold mb-3">
             <Sparkles className="w-4 h-4 text-[#A7BF9E]" />
@@ -53,7 +134,10 @@ export function VideoSection() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setCategory(tab.id)}
+                onClick={() => {
+                  setCategory(tab.id);
+                  setPlayingId(null);
+                }}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap ${
                   active
                     ? "bg-[#E5E8CE] text-[#1E352A] shadow-md"
@@ -67,84 +151,22 @@ export function VideoSection() {
         </div>
       </div>
 
-      {/* Full-Bleed Edge-to-Edge Video Posters Grid (Zero card frames, Zero rounded borders) */}
-      <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[2px] bg-[#2F4A3B]">
-        {filteredVideos.map((vid) => (
-          <button
-            key={vid.id}
-            type="button"
-            onClick={() => setActiveVideo(vid)}
-            className="group relative w-full aspect-[9/14] overflow-hidden rounded-none border-0 p-0 bg-[#14251D] text-left cursor-pointer focus:outline-none"
-          >
-            <img
-              src={vid.src}
-              alt={t(vid.localizedTitle)}
-              width={vid.width}
-              height={vid.height}
-              loading="lazy"
-              className="w-full h-full object-cover object-[center_18%] rounded-none border-0 transition-transform duration-700 group-hover:scale-105"
+      {/* Centered 9:16 inline reel grid inspired by mcminhkhoa.site */}
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 pb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+          {filteredVideos.map((vid) => (
+            <InlineReelCard
+              key={vid.id}
+              vid={vid}
+              isPlaying={playingId === vid.id}
+              onPlay={() => setPlayingId(vid.id)}
+              onEnded={() => setPlayingId(null)}
+              locale={locale}
+              title={t(vid.localizedTitle)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E352A]/90 via-[#1E352A]/20 to-transparent transition-opacity" />
-
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#F5F1E6]/25 group-hover:bg-[#789575] text-[#FFFDF6] backdrop-blur-md border border-[#FFFDF6]/45 transition-all duration-300 group-hover:scale-110 shadow-xl">
-                <Play className="w-6 h-6 fill-current ml-0.5" />
-              </span>
-            </div>
-
-            <div className="absolute bottom-0 left-0 right-0 p-4">
-              <span className="inline-block text-[10px] uppercase tracking-[0.18em] text-[#E5E8CE]/85 mb-1">
-                {locale === "vi" ? "Video dẫn thực tế" : "Live Wedding Clip"}
-              </span>
-              <h3 className="font-editorial text-lg sm:text-xl font-semibold text-[#FFFDF6] leading-snug text-balance">
-                {t(vid.localizedTitle)}
-              </h3>
-            </div>
-          </button>
-        ))}
-      </div>
-
-      {/* Video Player Modal */}
-      {activeVideo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setActiveVideo(null)}
-          className="fixed inset-0 z-[70] bg-[#1E352A]/95 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <button
-            type="button"
-            onClick={() => setActiveVideo(null)}
-            aria-label="Close video player"
-            className="absolute top-5 right-5 z-20 p-3 rounded-full bg-[#F5F1E6]/15 hover:bg-[#789575] text-[#FFFDF6] transition cursor-pointer"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl flex flex-col items-center"
-          >
-            <video
-              key={activeVideo.videoSrc}
-              src={activeVideo.videoSrc}
-              poster={activeVideo.src}
-              controls
-              autoPlay
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              controlsList="nodownload noplaybackrate"
-              className="max-h-[82vh] max-w-[92vw] w-auto h-auto bg-[#0F1C16] shadow-2xl outline-none"
-            />
-            <div className="mt-4 w-full text-[#F5F1E6] text-center">
-              <h3 className="font-editorial text-2xl font-semibold">
-                {t(activeVideo.localizedTitle)}
-              </h3>
-            </div>
-          </div>
+          ))}
         </div>
-      )}
+      </div>
     </section>
   );
 }

@@ -62,7 +62,7 @@ export function PhotoMarquee({
                 alt={isClone ? "" : photo.alt}
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-[4/5] object-cover rounded-xl block"
+                className="w-full aspect-[4/5] object-cover object-[center_20%] rounded-xl block"
               />
             );
             const key = `${half}-${pos}-${photo.key}`;

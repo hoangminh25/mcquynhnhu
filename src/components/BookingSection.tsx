@@ -48,20 +48,20 @@ export function BookingSection() {
           })
           .join(", ")
       : locale === "vi"
-      ? "ChÆ°a chá»n cá»¥ thá»ƒ"
+      ? "Chưa chọn cụ thể"
       : "To be discussed";
 
   const summaryText =
     locale === "vi"
       ? [
-          "THÃ”NG TIN Äáº¶T Lá»ŠCH MC QUá»²NH NHÆ¯",
-          `CÃ´ DÃ¢u & ChÃº Rá»ƒ: ${coupleNames || "ChÆ°a Ä‘iá»n"}`,
-          `LiÃªn há»‡: ${contactInfo || "ChÆ°a Ä‘iá»n"}`,
-          `Thá»ƒ loáº¡i lá»…: ${formattedTypes}`,
-          `NgÃ y, giá» & Äá»‹a Ä‘iá»ƒm: ${dateVenue || "ChÆ°a Ä‘iá»n"}`,
-          `Sá»‘ lÆ°á»£ng khÃ¡ch dá»± kiáº¿n: ${guestCount || "ChÆ°a Ä‘iá»n"}`,
-          `NgÃ¢n sÃ¡ch dá»± chi: ${budget || "Thoáº£i mÃ¡i trao Ä‘á»•i"}`,
-          `Mong muá»‘n Ä‘áº·c biá»‡t: ${notes || "KhÃ´ng cÃ³"}`,
+          "THÔNG TIN ĐẶT LỊCH MC QUỲNH NHƯ",
+          `Cô Dâu & Chú Rể: ${coupleNames || "Chưa điền"}`,
+          `Liên hệ: ${contactInfo || "Chưa điền"}`,
+          `Thể loại lễ: ${formattedTypes}`,
+          `Ngày, giờ & Địa điểm: ${dateVenue || "Chưa điền"}`,
+          `Số lượng khách dự kiến: ${guestCount || "Chưa điền"}`,
+          `Ngân sách dự chi: ${budget || "Thoải mái trao đổi"}`,
+          `Mong muốn đặc biệt: ${notes || "Không có"}`,
         ].join("\n")
       : [
           "WEDDING HOST INQUIRY FOR MC QUYNH NHU",

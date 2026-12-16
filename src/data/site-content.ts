@@ -47,6 +47,8 @@ export interface CuratedVideo extends ManifestVideo {
   localizedTitle: LocalizedText;
   category: "vows" | "gia_tien" | "reception" | "gameshow";
   videoSrc: string;
+  tiktokId?: string;
+  tiktokUrl?: string;
 }
 
 export interface CuratedFeedback extends ManifestFeedback {
@@ -206,12 +208,12 @@ export const SITE_COPY = {
   award: {
     eyebrow: { vi: "Dấu Ấn Nghề Nghiệp", en: "Professional Recognition" },
     heading: {
-      vi: "Á Quân & Top 3 Vietnam Wedding Host 2026",
-      en: "1st Runner Up & Top 3 Vietnam Wedding Host 2026",
+      vi: "Á Quân Vietnam Wedding Host 2026",
+      en: "1st Runner Up Vietnam Wedding Host 2026",
     },
     description: {
-      vi: "Được vinh danh tại cuộc thi Vietnam Wedding Host 2026 do Maison VH tổ chức là nguồn động lực để Quỳnh Như tiếp tục giữ vững sự chỉn chu trong từng kịch bản song ngữ, trân trọng từng nghi thức gia đình và truyền trọn năng lượng tích cực đến mọi khách mời.",
-      en: "Honored among the Top 3 and as 1st Runner Up at Vietnam Wedding Host 2026 by Maison VH, Quynh Nhu continues bringing heartfelt storytelling, bilingual precision, and joyful warmth to every celebration.",
+      vi: "Cột mốc Á quân Vietnam Wedding Host 2026 (Maison VH) là động lực để Quỳnh Như tiếp tục giữ vững sự chỉn chu trong từng kịch bản song ngữ, trân trọng từng nghi thức gia đình và truyền trọn năng lượng tích cực đến mọi khách mời.",
+      en: "The 1st Runner Up milestone at Vietnam Wedding Host 2026 (Maison VH) motivates Quynh Nhu to keep refining every bilingual script, honoring each family ritual, and bringing warm energy to every guest.",
     },
   },
   servicesSection: {
@@ -239,8 +241,8 @@ export const SITE_COPY = {
       en: "Experience the Voice, Pacing & Stage Presence",
     },
     subtitle: {
-      vi: "Tổng hợp đầy đủ 20 đoạn phim thực tế từ lễ Vows hoàn toàn bằng tiếng Anh, lễ Gia Tiên hai họ đến Gameshow khuấy động tiệc tối.",
-      en: "Watch all 20 live ceremony reels covering English vows, bilingual tea ceremonies, ballroom receptions, and lively after parties.",
+      vi: "Tổng hợp đầy đủ 19 đoạn phim thực tế từ lễ Vows hoàn toàn bằng tiếng Anh, lễ Gia Tiên hai họ đến Gameshow khuấy động tiệc tối.",
+      en: "Watch all 19 live ceremony reels covering English vows, bilingual tea ceremonies, ballroom receptions, and lively after parties.",
     },
     tabs: [
       { id: "vows", label: { vi: "Lễ Vows", en: "Vows Ceremony" } },
@@ -333,8 +335,8 @@ export const SITE_COPY = {
         en: "MC Budget (optional)",
       },
       budgetPlaceholder: {
-        vi: "Ví dụ: Thoải mái trao đổi theo kịch bản",
-        en: "Optional budget range",
+        vi: "",
+        en: "",
       },
       notesLabel: {
         vi: "Mong muốn đặc biệt của Dâu Rể",
@@ -379,43 +381,26 @@ export const SITE_COPY = {
   },
 };
 
-// Move IMG_0673 portrait out of corporate logo folder into Editorial Portraits so all 157 assets shine in their true context
-const PORTRAIT_FROM_PARTNERS_ID = "12-img-0673";
-const DUPLICATE_EDITORIAL_IDS = new Set([
+const EXCLUDED_EDITORIAL_IDS = new Set([
   "1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db",
   "3",
+  "2",
 ]);
-const portraitFromPartners = manifest.partners.find(
-  (p) => p.id === PORTRAIT_FROM_PARTNERS_ID
-);
 
-export const EDITORIAL_PORTRAITS: ManifestPhoto[] = [
-  ...manifest.editorialPortraits.filter(
-    (p) => !DUPLICATE_EDITORIAL_IDS.has(p.id)
-  ),
-  ...(portraitFromPartners
-    ? [
-        {
-          id: "editorial-img-0673",
-          driveId: portraitFromPartners.driveId,
-          originalName: portraitFromPartners.originalName,
-          title: "Chân dung MC Quỳnh Như",
-          src: portraitFromPartners.src,
-          width: portraitFromPartners.width,
-          height: portraitFromPartners.height,
-        },
-      ]
-    : []),
-  {
-    id: "brand-hinh-1-1",
-    driveId: "1hU4hW1kW_R_tTDGqhdorSMnKLpPqjya-",
-    originalName: "HÌNH 1_1.png",
-    title: "Quỳnh Như Bilingual Wedding Host",
-    src: BRAND_ASSETS.aboutSquareCover,
-    width: 2000,
-    height: 2000,
-  },
+const EXCLUDED_ALBUM_PHOTO_IDS = new Set(["aishen-huyen-tram-10-img-6381"]);
+
+export const NEW_GALLERY_PHOTO_IDS = [
+  "manni-duyen-ngoc-17-img-0199",
+  "thuy-duong-thai-thinh-05-img-3315",
+  "manni-duyen-ngoc-12-img-0137",
+  "manni-duyen-ngoc-13-img-0138",
+  "manni-duyen-ngoc-14-img-0139",
+  "manni-duyen-ngoc-16-img-0141",
+  "manni-duyen-ngoc-15-img-0140",
 ];
+
+export const EDITORIAL_PORTRAITS: ManifestPhoto[] =
+  manifest.editorialPortraits.filter((p) => !EXCLUDED_EDITORIAL_IDS.has(p.id));
 
 const ALBUM_META: Record<
   string,
@@ -494,10 +479,12 @@ export const CURATED_ALBUMS: CuratedAlbum[] = ALBUM_ORDER.reduce<CuratedAlbum[]>
       slug: found.slug,
       title: meta.title,
       categoryLabel: meta.categoryLabel,
-      photos: found.photos.map((p, idx) => ({
-        ...p,
-        title: `${meta.title.vi} (${idx + 1})`,
-      })),
+      photos: found.photos
+        .filter((p) => !EXCLUDED_ALBUM_PHOTO_IDS.has(p.id))
+        .map((p, idx) => ({
+          ...p,
+          title: `${meta.title.vi} (${idx + 1})`,
+        })),
     });
     return acc;
   },
@@ -540,8 +527,8 @@ export const WEDDING_SERVICES: WeddingService[] = [
       en: "Elegant Grand Reception Hosting",
     },
     description: {
-      vi: "Buổi lễ được Như dẫn dắt theo phong cách cá nhân hóa, kể câu chuyện tình yêu của hai bạn bằng lối dẫn nhẹ nhàng, tinh tế và sang trọng, kết nối mượt mà giữa nghi thức truyền thống và sự trang nghiêm của khán phòng tiệc lớn.",
-      en: "Bringing your unique love story to life through a gentle, poised and refined narrative. Every ceremonial cue transitions seamlessly across Vietnamese and English in grand ballroom settings.",
+      vi: "Buổi lễ được Như dẫn dắt theo phong cách cá nhân hóa, kể câu chuyện tình yêu của hai bạn bằng lối dẫn nhẹ nhàng, tinh tế và sang trọng, kết nối mượt mà giữa nghi thức truyền thống và hiện đại.",
+      en: "Bringing your unique love story to life through a gentle, poised and refined narrative that seamlessly connects traditional and modern wedding rituals.",
     },
     theme: "beige",
     photos: [
@@ -583,12 +570,12 @@ export const WEDDING_SERVICES: WeddingService[] = [
       en: "Intimate & Destination Wedding",
     },
     subtitle: {
-      vi: "Không gian Lễ Vows riêng tư và sâu lắng",
-      en: "Heartfelt Vows & Destination Celebrations",
+      vi: "Không gian Lễ Vows gần gũi & thiêng liêng",
+      en: "Intimate & Sacred Vow Ceremonies",
     },
     description: {
-      vi: "Trong không gian ấm cúng của Lễ Vows và Intimate Wedding, Quỳnh Như giữ trọn nhịp cảm xúc, trân trọng từng giọt nước mắt hạnh phúc và từng lời thề nguyện thiêng liêng giữa thiên nhiên cùng những người thân thương nhất.",
-      en: "For Intimate Weddings and Vow Ceremonies, I serve as your heartfelt storyteller, holding the emotional rhythm and treasuring every sacred promise shared beneath open skies.",
+      vi: "Với Lễ Vows và tiệc cưới thân mật, Quỳnh Như chọn cách dẫn dắt vừa vặn và tinh tế, để cô dâu chú rể thoải mái tận hưởng ngày vui bên gia đình và những người bạn thân thiết.",
+      en: "For vow ceremonies and intimate weddings, Quynh Nhu brings balanced, understated hosting so the couple can relax and savor every moment with family and closest friends.",
     },
     theme: "sageCream",
     photos: [
@@ -637,12 +624,12 @@ export const WEDDING_SERVICES: WeddingService[] = [
       en: "Gameshow & After Party",
     },
     subtitle: {
-      vi: "Bùng nổ tiếng cười và gắn kết khách mời",
-      en: "High Energy Games & Unforgettable After Parties",
+      vi: "Gắn kết khách mời đa văn hóa",
+      en: "Connecting Multicultural Guests",
     },
     description: {
-      vi: "Sẵn sàng nhập cuộc Gameshow và khuấy động After Party chưa cả nhà ơi? Từ những trò chơi tương tác duyên dáng giữa bạn bè hai nước đến màn tung hoa cưới rộn rã tiếng cười, Như luôn giữ bầu không khí sôi nổi mà vẫn tinh tế.",
-      en: "Are you ready to rock the after party? From bespoke bilingual couple trivia and energetic crowd challenges to joyful bouquet tosses, every guest stays part of the fun.",
+      vi: "Thiết kế minigames dành cho khách Việt và quốc tế đều dễ dàng tham gia, kết hợp lối dẫn dắt song ngữ linh hoạt, giúp mọi người thoải mái hòa mình vào cuộc vui.",
+      en: "Designing interactive minigames that both Vietnamese and international guests can easily join, paired with agile bilingual hosting so everyone relaxes and celebrates together.",
     },
     theme: "forest",
     photos: [
@@ -727,15 +714,13 @@ export const WEDDING_SERVICES: WeddingService[] = [
 
 const VIDEO_META: Record<
   string,
-  { title: LocalizedText; category: CuratedVideo["category"] }
+  {
+    title: LocalizedText;
+    category: CuratedVideo["category"];
+    tiktokId?: string;
+    tiktokUrl?: string;
+  }
 > = {
-  "185y0wS5xvG-Ud7W21AYif9vqkNMUHDzU": {
-    title: {
-      vi: "Lễ Vows hoàn toàn bằng tiếng Anh",
-      en: "Full English Vows Ceremony",
-    },
-    category: "vows",
-  },
   "1Iqfcbi6sojLfqf46a7sa0MZJYDIQvKHC": {
     title: {
       vi: "Điều phối Lễ Gia Tiên song ngữ (Phần 1)",
@@ -846,7 +831,7 @@ const VIDEO_META: Record<
       vi: "Kỷ niệm ngày cưới Ba Mẹ đầy xúc động",
       en: "Heartfelt Parents Wedding Anniversary",
     },
-    category: "vows",
+    category: "reception",
   },
   "1Oia-5GWcHI2XBRSs3IPdDx1_tg-7BgEu": {
     title: {
@@ -861,6 +846,9 @@ const VIDEO_META: Record<
       en: "English Wedding Vows Exchange",
     },
     category: "vows",
+    tiktokId: "7680534611725700359",
+    tiktokUrl:
+      "https://www.tiktok.com/@mc.quynhnhu99/video/7680534611725700359",
   },
   "1jlwfo9Ybt7pbqhCYImiK3Mo-3GwS3tg7": {
     title: {
@@ -871,20 +859,26 @@ const VIDEO_META: Record<
   },
 };
 
+const EXCLUDED_VIDEO_IDS = new Set(["01-1"]);
+
 export const ALL_VIDEOS: CuratedVideo[] = (
   manifest.videos as ManifestVideo[]
-).map((v) => {
-  const meta = VIDEO_META[v.driveId] ?? {
-    title: { vi: v.title, en: v.title },
-    category: "reception" as const,
-  };
-  return {
-    ...v,
-    videoSrc: v.videoSrc ?? `/api/video/${v.id}`,
-    localizedTitle: meta.title,
-    category: meta.category,
-  };
-});
+)
+  .filter((v) => !EXCLUDED_VIDEO_IDS.has(v.id))
+  .map((v) => {
+    const meta = VIDEO_META[v.driveId] ?? {
+      title: { vi: v.title, en: v.title },
+      category: "reception" as const,
+    };
+    return {
+      ...v,
+      videoSrc: v.videoSrc ?? `/api/video/${v.id}`,
+      localizedTitle: meta.title,
+      category: meta.category,
+      tiktokId: meta.tiktokId,
+      tiktokUrl: meta.tiktokUrl,
+    };
+  });
 
 const FEEDBACK_META: Record<
   string,

@@ -7,6 +7,7 @@ import { PhotoMarquee } from "./PhotoMarquee";
 import {
   CURATED_ALBUMS,
   EDITORIAL_PORTRAITS,
+  NEW_GALLERY_PHOTO_IDS,
   SITE_COPY,
 } from "@/data/site-content";
 
@@ -42,17 +43,36 @@ export function GallerySection() {
       captionVi: `Chân dung MC Quỳnh Như (${idx + 1})`,
       captionEn: `Editorial Portrait Quynh Nhu (${idx + 1})`,
     }));
-    // Interleave albums so neighbouring cards come from different weddings
-    const mixed: GalleryItem[] = [];
-    const pools = [albumItems, portraitItems];
-    const step = Math.max(1, Math.round(albumItems.length / portraitItems.length));
+    const itemById = new Map<string, GalleryItem>();
+    for (const item of [...albumItems, ...portraitItems]) {
+      itemById.set(item.id, item);
+    }
+
+    const priorityItems = NEW_GALLERY_PHOTO_IDS.map((id) => itemById.get(id)).filter(
+      (item): item is GalleryItem => Boolean(item)
+    );
+    const priorityIds = new Set(priorityItems.map((item) => item.id));
+
+    const remainingAlbums = albumItems.filter((item) => !priorityIds.has(item.id));
+    const remainingPortraits = portraitItems.filter((item) => !priorityIds.has(item.id));
+
+    // Interleave remaining albums so neighbouring cards come from different weddings
+    const mixedRemaining: GalleryItem[] = [];
+    const step = Math.max(
+      1,
+      Math.round(remainingAlbums.length / Math.max(1, remainingPortraits.length))
+    );
     let a = 0;
     let p = 0;
-    while (a < pools[0].length || p < pools[1].length) {
-      for (let k = 0; k < step && a < pools[0].length; k++) mixed.push(pools[0][a++]);
-      if (p < pools[1].length) mixed.push(pools[1][p++]);
+    while (a < remainingAlbums.length || p < remainingPortraits.length) {
+      for (let k = 0; k < step && a < remainingAlbums.length; k++) {
+        mixedRemaining.push(remainingAlbums[a++]);
+      }
+      if (p < remainingPortraits.length) {
+        mixedRemaining.push(remainingPortraits[p++]);
+      }
     }
-    return mixed;
+    return [...priorityItems, ...mixedRemaining];
   }, []);
 
   // Two rows running in opposite directions

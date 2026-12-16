@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T17:05:27.054Z",
+  "generatedAt": "2026-12-16T13:13:33.873Z",
   "pdfProfile": {
     "driveId": "1AUrA4R3DkK17P3RXToY0v5F-G6C6GIU1",
     "originalName": "Quỳnh Như I Bilingual Wedding Host.pdf",
@@ -735,6 +735,72 @@
           "src": "/images/albums/manni-duyen-ngoc/11-751591705-1381880003894639-7077442418015423657-n.webp",
           "width": 1536,
           "height": 2048
+        },
+        {
+          "id": "manni-duyen-ngoc-12-img-0137",
+          "driveId": "1uWnvv0xF2MCFKQumUXvcPJid5yMFT_mU",
+          "originalName": "IMG_0137.JPG",
+          "title": "IMG_0137",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/12-img-0137.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-13-img-0138",
+          "driveId": "1gD23ZyHtm5K_Un21Px635hRV_1_MP3EW",
+          "originalName": "IMG_0138.JPG",
+          "title": "IMG_0138",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/13-img-0138.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-14-img-0139",
+          "driveId": "1r7S192EDHMvCD6-kntvG7fZiJ4-zq0EM",
+          "originalName": "IMG_0139.JPG",
+          "title": "IMG_0139",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/14-img-0139.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-15-img-0140",
+          "driveId": "1aAg7DQmHX4aHVKOCWbYY2Iln4EW2FHKg",
+          "originalName": "IMG_0140.JPG",
+          "title": "IMG_0140",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/15-img-0140.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-16-img-0141",
+          "driveId": "1w1_DkxxEwVq47LhvDyyz-Mq5bmYygID8",
+          "originalName": "IMG_0141.JPG",
+          "title": "IMG_0141",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/16-img-0141.webp",
+          "width": 2560,
+          "height": 1707
+        },
+        {
+          "id": "manni-duyen-ngoc-17-img-0199",
+          "driveId": "1X_l6wYcnj23wlEnANd6FbO5LEphKCAVq",
+          "originalName": "IMG_0199.JPG",
+          "title": "IMG_0199",
+          "albumSlug": "manni-duyen-ngoc",
+          "albumTitle": "Manni & Duyên Ngọc",
+          "src": "/images/albums/manni-duyen-ngoc/17-img-0199.webp",
+          "width": 1707,
+          "height": 2560
         }
       ]
     },
@@ -1203,6 +1269,17 @@
           "src": "/images/albums/thuy-duong-thai-thinh/04-img-3154.webp",
           "width": 683,
           "height": 1024
+        },
+        {
+          "id": "thuy-duong-thai-thinh-05-img-3315",
+          "driveId": "1tCF1RrTGSNa9RphRHz9wlk2rErG43amH",
+          "originalName": "IMG_3315.jpg",
+          "title": "IMG_3315",
+          "albumSlug": "thuy-duong-thai-thinh",
+          "albumTitle": "Thuỳ Dương & Thái Thịnh",
+          "src": "/images/albums/thuy-duong-thai-thinh/05-img-3315.webp",
+          "width": 2560,
+          "height": 2320
         }
       ]
     },
