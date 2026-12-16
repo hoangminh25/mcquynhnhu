@@ -169,8 +169,8 @@ export const SITE_COPY = {
       en: "Welcome to all couples to be, I am Quynh Nhu",
     },
     lead: {
-      vi: "Mình tin rằng mỗi chuyện tình đều mang một dấu ấn độc bản và nhiều kỷ niệm đáng nhớ, không theo bất kỳ khuôn mẫu có sẵn nào. Khi đồng hành cùng hai bạn trong ngày trọng đại, Như sẽ:",
-      en: "Because every love story is distinct, with no set formula, here is how I bring your wedding vision to life:",
+      vi: "Mình tin rằng mỗi chuyện tình đều mang một dấu ấn độc bản và nhiều kỷ niệm đáng nhớ. Khi đồng hành cùng hai bạn trong ngày trọng đại, Như sẽ:",
+      en: "Because every love story is distinct, here is how I bring your wedding vision to life:",
     },
     pillars: [
       {
@@ -212,8 +212,8 @@ export const SITE_COPY = {
       en: "1st Runner Up Vietnam Wedding Host 2026",
     },
     description: {
-      vi: "Cột mốc Á quân Vietnam Wedding Host 2026 (Maison VH) là động lực để Quỳnh Như tiếp tục giữ vững sự chỉn chu trong từng kịch bản song ngữ, trân trọng từng nghi thức gia đình và truyền trọn năng lượng tích cực đến mọi khách mời.",
-      en: "The 1st Runner Up milestone at Vietnam Wedding Host 2026 (Maison VH) motivates Quynh Nhu to keep refining every bilingual script, honoring each family ritual, and bringing warm energy to every guest.",
+      vi: "Cột mốc Á quân Vietnam Wedding Host 2026 (Maison VH) là động lực để Quỳnh Như tiếp tục giữ vững sự chỉn chu và lan tỏa nguồn năng lượng, chân thành trong ngày hạnh phúc.",
+      en: "The 1st Runner Up milestone at Vietnam Wedding Host 2026 (Maison VH) motivates Quynh Nhu to keep upholding meticulous care and sharing warm energy and sincerity on every couple's happiest day.",
     },
   },
   servicesSection: {
