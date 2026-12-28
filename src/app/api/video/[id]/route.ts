@@ -7,6 +7,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const VALID_ID = /^[a-z0-9-]+$/;
+const MAX_REMOTE_CHUNK_BYTES = 2 * 1024 * 1024;
+const FORCE_REMOTE_VIDEO = process.env.VIDEO_FORCE_REMOTE === "1";
 const REMOTE_RELEASE_BASE =
   process.env.VIDEO_CDN_BASE_URL ??
   "https://github.com/hoangminh25/mcquynhnhu/releases/download/media-v1";
@@ -51,7 +53,111 @@ function streamFileRange(filePath: string, start: number, end: number) {
   });
 }
 
-function handleVideoRequest(
+function copyHeaderIfPresent(from: Headers, to: Headers, name: string) {
+  const val = from.get(name);
+  if (val) to.set(name, val);
+}
+
+async function proxyRemoteVideo(
+  request: NextRequest,
+  id: string,
+  includeBody: boolean
+) {
+  const remoteUrl = `${REMOTE_RELEASE_BASE}/${id}.mp4`;
+
+  if (!includeBody) {
+    const upstream = await fetch(remoteUrl, {
+      method: "HEAD",
+      redirect: "follow",
+    });
+    if (!upstream.ok) {
+      return new Response("Video unavailable", { status: upstream.status });
+    }
+    const headers = new Headers({
+      "Content-Type": "video/mp4",
+      "Content-Disposition": `inline; filename="${id}.mp4"`,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+    });
+    copyHeaderIfPresent(upstream.headers, headers, "content-length");
+    copyHeaderIfPresent(upstream.headers, headers, "etag");
+    copyHeaderIfPresent(upstream.headers, headers, "last-modified");
+    return new Response(null, { status: 200, headers });
+  }
+
+  const rangeHeader = request.headers.get("range");
+  let upstreamRange = `bytes=0-${MAX_REMOTE_CHUNK_BYTES - 1}`;
+
+  if (rangeHeader) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+    if (!match || (match[1] === "" && match[2] === "")) {
+      return new Response(null, { status: 416 });
+    }
+
+    const rawStart = match[1];
+    const rawEnd = match[2];
+
+    if (rawStart === "" && rawEnd !== "") {
+      const suffix = Number.parseInt(rawEnd, 10);
+      if (Number.isNaN(suffix) || suffix <= 0) {
+        return new Response(null, { status: 416 });
+      }
+      upstreamRange = `bytes=-${Math.min(suffix, MAX_REMOTE_CHUNK_BYTES)}`;
+    } else {
+      const start = rawStart === "" ? 0 : Number.parseInt(rawStart, 10);
+      if (Number.isNaN(start) || start < 0) {
+        return new Response(null, { status: 416 });
+      }
+      if (rawEnd !== "") {
+        const requestedEnd = Number.parseInt(rawEnd, 10);
+        if (Number.isNaN(requestedEnd) || requestedEnd < start) {
+          return new Response(null, { status: 416 });
+        }
+        const cappedEnd = Math.min(
+          requestedEnd,
+          start + MAX_REMOTE_CHUNK_BYTES - 1
+        );
+        upstreamRange = `bytes=${start}-${cappedEnd}`;
+      } else {
+        upstreamRange = `bytes=${start}-${start + MAX_REMOTE_CHUNK_BYTES - 1}`;
+      }
+    }
+  }
+
+  const upstream = await fetch(remoteUrl, {
+    method: "GET",
+    headers: { Range: upstreamRange },
+    redirect: "follow",
+  });
+
+  if (upstream.status === 416) {
+    const headers = new Headers();
+    copyHeaderIfPresent(upstream.headers, headers, "content-range");
+    return new Response(null, { status: 416, headers });
+  }
+
+  if (!upstream.ok && upstream.status !== 206) {
+    return new Response("Video unavailable", { status: upstream.status });
+  }
+
+  const headers = new Headers({
+    "Content-Type": "video/mp4",
+    "Content-Disposition": `inline; filename="${id}.mp4"`,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=3600, s-maxage=86400",
+  });
+  copyHeaderIfPresent(upstream.headers, headers, "content-range");
+  copyHeaderIfPresent(upstream.headers, headers, "content-length");
+  copyHeaderIfPresent(upstream.headers, headers, "etag");
+  copyHeaderIfPresent(upstream.headers, headers, "last-modified");
+
+  return new Response(upstream.body, {
+    status: upstream.status === 206 ? 206 : 200,
+    headers,
+  });
+}
+
+async function handleVideoRequest(
   request: NextRequest,
   id: string,
   includeBody: boolean
@@ -65,8 +171,8 @@ function handleVideoRequest(
   }
 
   const videoPath = path.join(process.cwd(), "public", "videos", `${id}.mp4`);
-  if (!fs.existsSync(videoPath)) {
-    return Response.redirect(`${REMOTE_RELEASE_BASE}/${id}.mp4`, 302);
+  if (FORCE_REMOTE_VIDEO || !fs.existsSync(videoPath)) {
+    return proxyRemoteVideo(request, id, includeBody);
   }
 
   const stat = fs.statSync(videoPath);
@@ -148,7 +254,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  return handleVideoRequest(request, id, true);
+  return await handleVideoRequest(request, id, true);
 }
 
 export async function HEAD(
@@ -156,5 +262,5 @@ export async function HEAD(
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  return handleVideoRequest(request, id, false);
+  return await handleVideoRequest(request, id, false);
 }

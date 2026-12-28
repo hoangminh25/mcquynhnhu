@@ -291,7 +291,6 @@ export function FeedbackSection() {
             {modalItem.isVideo && modalItem.videoSrc ? (
               <video
                 key={modalItem.videoSrc}
-                src={modalItem.videoSrc}
                 poster={modalItem.src}
                 controls
                 autoPlay
@@ -300,7 +299,9 @@ export function FeedbackSection() {
                 disablePictureInPicture
                 controlsList="nodownload noplaybackrate"
                 className="max-h-[82vh] max-w-[92vw] w-auto h-auto bg-[#0F1C16] shadow-2xl outline-none"
-              />
+              >
+                <source src={modalItem.videoSrc} type="video/mp4" />
+              </video>
             ) : (
               <img
                 src={modalItem.src}

@@ -33,7 +33,6 @@ function InlineReelCard({
         {isPlaying ? (
           <video
             key={vid.videoSrc}
-            src={vid.videoSrc}
             poster={vid.src}
             controls
             autoPlay
@@ -45,7 +44,9 @@ function InlineReelCard({
             className={`w-full h-full relative z-10 outline-none ${
               isPortrait ? "object-cover" : "object-contain bg-[#0F1C16]"
             }`}
-          />
+          >
+            <source src={vid.videoSrc} type="video/mp4" />
+          </video>
         ) : (
           <div className="absolute inset-0 z-0">
             <img
