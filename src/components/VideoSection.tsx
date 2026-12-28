@@ -6,6 +6,7 @@ import { useLanguage } from "./LanguageContext";
 import {
   ALL_VIDEOS,
   type CuratedVideo,
+  NEW_VIDEO_IDS,
   SITE_COPY,
 } from "@/data/site-content";
 
@@ -103,13 +104,17 @@ export function VideoSection() {
   );
   const [playingId, setPlayingId] = useState<string | null>(null);
 
-  const filteredVideos = useMemo(
-    () =>
-      ALL_VIDEOS.filter((v) => v.category === category).sort(
-        (a, b) => Number(Boolean(b.tiktokUrl)) - Number(Boolean(a.tiktokUrl))
-      ),
-    [category]
-  );
+  const filteredVideos = useMemo(() => {
+    const newOrder = new Map(NEW_VIDEO_IDS.map((id, idx) => [id, idx]));
+    return ALL_VIDEOS.filter((v) => v.category === category).sort((a, b) => {
+      const aNew = newOrder.get(a.id);
+      const bNew = newOrder.get(b.id);
+      if (aNew !== undefined && bNew !== undefined) return aNew - bNew;
+      if (aNew !== undefined) return -1;
+      if (bNew !== undefined) return 1;
+      return Number(Boolean(b.tiktokUrl)) - Number(Boolean(a.tiktokUrl));
+    });
+  }, [category]);
 
   return (
     <section id="videos" className="w-full bg-[#1E352A] text-[#F5F1E6]">

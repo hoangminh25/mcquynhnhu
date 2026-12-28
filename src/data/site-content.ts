@@ -56,6 +56,8 @@ export interface CuratedFeedback extends ManifestFeedback {
   ceremonyContext: LocalizedText;
   quote: LocalizedText;
   videoSrc: string | null;
+  tiktokId?: string;
+  tiktokUrl?: string;
 }
 
 export interface CuratedAlbum {
@@ -116,7 +118,7 @@ export const SITE_COPY = {
     services: { vi: "Dịch Vụ", en: "Services" },
     gallery: { vi: "Khoảnh Khắc", en: "Gallery" },
     videos: { vi: "Video Dẫn", en: "Showreel" },
-    feedback: { vi: "Cảm Nhận", en: "Testimonials" },
+    feedback: { vi: "Cảm Nhận Khách Hàng", en: "Feedback" },
     booking: { vi: "Đặt Lịch", en: "Book Now" },
   },
   hero: {
@@ -166,11 +168,11 @@ export const SITE_COPY = {
     eyebrow: { vi: "Về Quỳnh Như", en: "Meet Quynh Nhu" },
     heading: {
       vi: "Xin chào các cặp Dâu Rể tương lai, mình là Quỳnh Như",
-      en: "Welcome to all couples to be, I am Quynh Nhu",
+      en: "Welcome, soon-to-be newlyweds! I'm Daisy (Quynh Nhu).",
     },
     lead: {
       vi: "Mình tin rằng mỗi chuyện tình đều mang một dấu ấn độc bản và nhiều kỷ niệm đáng nhớ. Khi đồng hành cùng hai bạn trong ngày trọng đại, Như sẽ:",
-      en: "Because every love story is distinct, here is how I bring your wedding vision to life:",
+      en: "Because every love story is truly unique, here is how I bring your wedding vision to life:",
     },
     pillars: [
       {
@@ -180,7 +182,7 @@ export const SITE_COPY = {
         },
         body: {
           vi: "Dẫn dắt câu chuyện tình yêu bằng lối kể nhẹ nhàng, tinh tế và giàu cảm xúc.",
-          en: "Crafting your genuine moments into an intimate narrative told with warmth and sincerity.",
+          en: "Crafting your genuine moments into an intimate narrative, told with warmth and sincerity.",
         },
       },
       {
@@ -190,17 +192,17 @@ export const SITE_COPY = {
         },
         body: {
           vi: "Chuyển ngữ Anh và Việt mượt mà, kéo gần khoảng cách giữa hai bên gia đình và bạn bè quốc tế.",
-          en: "Effortless English and Vietnamese transitions so every guest feels included and deeply connected.",
+          en: "Seamless English and Vietnamese transitions so every guest feels included and deeply connected.",
         },
       },
       {
         title: {
           vi: "Tư vấn nội dung & timeline",
-          en: "Consult on Flow & Concepts",
+          en: "Curate Your Flow & Concepts",
         },
         body: {
           vi: "Cùng hai bạn xây dựng timeline hợp lý, tinh chỉnh nghi thức lễ và thiết kế minigame đúng tinh thần bữa tiệc.",
-          en: "Partnering with you to shape the timeline, refine ceremony rituals, and curate games tailored to your vibe.",
+          en: "Partnering with you to shape the timeline, refine ceremony rituals, and design games tailored to your vibe.",
         },
       },
     ],
@@ -241,8 +243,8 @@ export const SITE_COPY = {
       en: "Experience the Voice, Pacing & Stage Presence",
     },
     subtitle: {
-      vi: "Tổng hợp đầy đủ 19 đoạn phim thực tế từ lễ Vows hoàn toàn bằng tiếng Anh, lễ Gia Tiên hai họ đến Gameshow khuấy động tiệc tối.",
-      en: "Watch all 19 live ceremony reels covering English vows, bilingual tea ceremonies, ballroom receptions, and lively after parties.",
+      vi: "Những thước phim thực tế: Từ sự trang trọng của Lễ Gia Tiên, cảm xúc tại Lễ Vows đến không gian sang trọng của tiệc Ballroom và Gameshow kết nối khách mời.",
+      en: "Hosting Reels: From the solemnity of Traditional Ceremonies and heartfelt Vows to elegant Ballroom receptions and interactive Gameshows that bring guests together.",
     },
     tabs: [
       { id: "vows", label: { vi: "Lễ Vows", en: "Vows Ceremony" } },
@@ -390,6 +392,14 @@ const EXCLUDED_EDITORIAL_IDS = new Set([
 const EXCLUDED_ALBUM_PHOTO_IDS = new Set(["aishen-huyen-tram-10-img-6381"]);
 
 export const NEW_GALLERY_PHOTO_IDS = [
+  "raul-mai-phuong-01-img-0813",
+  "raul-mai-phuong-02-img-0814",
+  "raul-mai-phuong-03-img-1088",
+  "raul-mai-phuong-04-img-1357",
+  "raul-mai-phuong-05-img-1358",
+  "raul-mai-phuong-06-img-1362",
+  "raul-mai-phuong-07-img-1363",
+  "raul-mai-phuong-08-img-1364",
   "manni-duyen-ngoc-17-img-0199",
   "thuy-duong-thai-thinh-05-img-3315",
   "manni-duyen-ngoc-12-img-0137",
@@ -448,6 +458,10 @@ const ALBUM_META: Record<
     title: { vi: "Ozzy & Thuý Hằng", en: "Ozzy & Thuy Hang" },
     categoryLabel: { vi: "Lễ Đính Hôn Song Ngữ", en: "Bilingual Engagement Ceremony" },
   },
+  "raul-mai-phuong": {
+    title: { vi: "Raul & Mai Phương", en: "Raul & Mai Phuong" },
+    categoryLabel: { vi: "Tiệc Cưới Song Ngữ", en: "Bilingual Wedding" },
+  },
   "askan-hoai-thuong": {
     title: { vi: "Askan & Hoài Thương", en: "Askan & Hoai Thuong" },
     categoryLabel: { vi: "Lễ Đính Hôn & Gia Tiên", en: "Engagement & Tea Ceremony" },
@@ -455,6 +469,7 @@ const ALBUM_META: Record<
 };
 
 const ALBUM_ORDER = [
+  "raul-mai-phuong",
   "su-kien-cuoi-white-palace",
   "aidan-nam-phuong",
   "tony-minh-hien",
@@ -721,19 +736,35 @@ const VIDEO_META: Record<
     tiktokUrl?: string;
   }
 > = {
+  "185y0wS5xvG-Ud7W21AYif9vqkNMUHDzU": {
+    title: {
+      vi: "Khoảnh khắc Vows xúc động từ cặp đôi Hà Lan",
+      en: "Heartfelt Vows Moment: Dutch Couple",
+    },
+    category: "vows",
+    tiktokId: "7680533539384757512",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7680533539384757512",
+  },
   "1Iqfcbi6sojLfqf46a7sa0MZJYDIQvKHC": {
     title: {
       vi: "Điều phối Lễ Gia Tiên song ngữ (Phần 1)",
       en: "Bilingual Tea Ceremony Hosting (Part 1)",
     },
     category: "gia_tien",
+    tiktokId: "7642979789229264148",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7642979789229264148",
   },
   "1lxf1F3GWYhFdsnrFWnimjco4FwjFq3E9": {
     title: {
       vi: "Sự kiện cưới Sensation of I Do",
       en: "Sensation of I Do Wedding Event",
     },
-    category: "vows",
+    category: "reception",
+    tiktokId: "7661774810480971029",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7661774810480971029",
   },
   "1Cg7NhBWGuZxJa8SdvU04YYdR88nAoZGR": {
     title: {
@@ -769,6 +800,9 @@ const VIDEO_META: Record<
       en: "Love Story Narrative: Tony & Minh Hien",
     },
     category: "reception",
+    tiktokId: "7612094390961556756",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7612094390961556756",
   },
   "1LU17cmZ9D-CUky_KAQAirfxxOpUW0dLm": {
     title: {
@@ -790,6 +824,9 @@ const VIDEO_META: Record<
       en: "Energetic Bouquet Toss Moment",
     },
     category: "gameshow",
+    tiktokId: "7666741088039800071",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7666741088039800071",
   },
   "18JKCJABW_8Sw_hWp5Via_IpDgpx60I0c": {
     title: {
@@ -797,6 +834,9 @@ const VIDEO_META: Record<
       en: "Bilingual Tea Ceremony Hosting (Part 2)",
     },
     category: "gia_tien",
+    tiktokId: "7691920896369462549",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7691920896369462549",
   },
   "1U-Nwt5wx1Mv8solkpD09-8zveTS5q2ul": {
     title: {
@@ -804,6 +844,9 @@ const VIDEO_META: Record<
       en: "Wedding Music Gameshow",
     },
     category: "gameshow",
+    tiktokId: "7712808380846378248",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7712808380846378248",
   },
   "1l2jJNzrkE_jBaYPduNaN_AD8e-saQzny": {
     title: {
@@ -811,6 +854,9 @@ const VIDEO_META: Record<
       en: "Bride & Groom Trivia Game",
     },
     category: "gameshow",
+    tiktokId: "7712048089133042952",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7712048089133042952",
   },
   "1xsPcDsUVUenA2DPjCtyBfbvedNm11VlI": {
     title: {
@@ -825,6 +871,9 @@ const VIDEO_META: Record<
       en: "Traditional Vietnamese Tea Ceremony",
     },
     category: "gia_tien",
+    tiktokId: "7706222935056420097",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7706222935056420097",
   },
   "1MQBcyChOyYbRF30PMTEJfFxdqqAoryo0": {
     title: {
@@ -832,6 +881,9 @@ const VIDEO_META: Record<
       en: "Heartfelt Parents Wedding Anniversary",
     },
     category: "reception",
+    tiktokId: "7715133472884428040",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7715133472884428040",
   },
   "1Oia-5GWcHI2XBRSs3IPdDx1_tg-7BgEu": {
     title: {
@@ -857,9 +909,78 @@ const VIDEO_META: Record<
     },
     category: "reception",
   },
+  "tiktok-7722539329309904134": {
+    title: {
+      vi: "Chú rể Hungary đọc Vows giữa chiều hoàng hôn Sài Gòn",
+      en: "Hungarian Groom Reading Vows at Sunset in Saigon",
+    },
+    category: "vows",
+    tiktokId: "7722539329309904134",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7722539329309904134",
+  },
+  "tiktok-7722155149455625478": {
+    title: {
+      vi: "Kể chuyện Love Story Thịnh & Ngân",
+      en: "Love Story Narrative: Thinh & Ngan",
+    },
+    category: "reception",
+    tiktokId: "7722155149455625478",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7722155149455625478",
+  },
+  "tiktok-7722183333815307521": {
+    title: {
+      vi: "Màn Re-Entrance cực sung của cặp đôi Hungary",
+      en: "High Energy Re-Entrance: Hungarian Couple",
+    },
+    category: "gameshow",
+    tiktokId: "7722183333815307521",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7722183333815307521",
+  },
+  "tiktok-7719822917869014278": {
+    title: {
+      vi: "Gameshow Kahoot trong tiệc cưới",
+      en: "Interactive Kahoot Wedding Gameshow",
+    },
+    category: "gameshow",
+    tiktokId: "7719822917869014278",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7719822917869014278",
+  },
+  "tiktok-7705363052165696776": {
+    title: {
+      vi: "After Party bùng nổ cùng DJ",
+      en: "High Energy DJ After Party",
+    },
+    category: "gameshow",
+    tiktokId: "7705363052165696776",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7705363052165696776",
+  },
+  "tiktok-7720805400064445702": {
+    title: {
+      vi: "MC Gia Tiên sẽ làm gì trong buổi lễ?",
+      en: "What Does a Tea Ceremony MC Do?",
+    },
+    category: "gia_tien",
+    tiktokId: "7720805400064445702",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7720805400064445702",
+  },
 };
 
-const EXCLUDED_VIDEO_IDS = new Set(["01-1"]);
+export const NEW_VIDEO_IDS = [
+  "tk-vows-hungary-hoang-hon",
+  "tk-love-story-thinh-ngan",
+  "tk-re-entrance-hungary",
+  "tk-game-kahoot",
+  "tk-after-party-dj",
+  "tk-mc-gia-tien-lam-gi",
+];
+
+const EXCLUDED_VIDEO_IDS = new Set<string>([]);
 
 export const ALL_VIDEOS: CuratedVideo[] = (
   manifest.videos as ManifestVideo[]
@@ -886,6 +1007,8 @@ const FEEDBACK_META: Record<
     coupleName: LocalizedText;
     ceremonyContext: LocalizedText;
     quote: LocalizedText;
+    tiktokId?: string;
+    tiktokUrl?: string;
   }
 > = {
   "01-cd-duy-quynh": {
@@ -935,14 +1058,20 @@ const FEEDBACK_META: Record<
       vi: "Chú rể đến từ Úc chia sẻ cảm nhận chân thành khi được MC Quỳnh Như kết nối trọn vẹn nghi thức Gia Tiên song ngữ cho hai bên gia đình.",
       en: "Hear directly from our Australian groom Ozzy on how Quynh Nhu bridged both families during the bilingual Vietnamese Tea Ceremony.",
     },
+    tiktokId: "7683863018802826504",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7683863018802826504",
   },
   "07-feedback-cd": {
     coupleName: { vi: "Dâu Rể & Người Thân Sau Tiệc", en: "Couples & Families After the Reception" },
-    ceremonyContext: { vi: "Video Phỏng Vấn Trực Tiếp", en: "Live Post Wedding Video Testimonial" },
+    ceremonyContext: { vi: "Video Phỏng Vấn Trực Tiếp", en: "Live Post Wedding Video Feedback" },
     quote: {
       vi: "Những lời chúc và nụ cười rạng rỡ từ cô dâu, chú rể cùng người thân ngay sau khoảnh khắc khép lại bữa tiệc.",
       en: "Genuine smiles and spontaneous reflections from the bride, groom, and family guests right after the wedding reception.",
     },
+    tiktokId: "7714244605029403911",
+    tiktokUrl:
+      "https://www.tiktok.com/@nhuweddinghost/video/7714244605029403911",
   },
 };
 
@@ -951,7 +1080,7 @@ export const ALL_FEEDBACKS: CuratedFeedback[] = (
 ).map((fb) => {
   const meta = FEEDBACK_META[fb.id] ?? {
     coupleName: { vi: fb.title, en: fb.title },
-    ceremonyContext: { vi: "Phản hồi Dâu Rể", en: "Couple Testimonial" },
+    ceremonyContext: { vi: "Phản hồi Dâu Rể", en: "Couple Feedback" },
     quote: { vi: "", en: "" },
   };
   return {

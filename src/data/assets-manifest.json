@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T13:13:33.873Z",
+  "generatedAt": "2026-12-28T14:59:36.582Z",
   "pdfProfile": {
     "driveId": "1AUrA4R3DkK17P3RXToY0v5F-G6C6GIU1",
     "originalName": "Quỳnh Như I Bilingual Wedding Host.pdf",
@@ -1472,6 +1472,101 @@
           "height": 2048
         }
       ]
+    },
+    {
+      "slug": "raul-mai-phuong",
+      "title": "Raul Mai Phương",
+      "driveId": "15Uu3WWzXpjFR7ZrDuBSH5jg8c88VHuuM",
+      "photos": [
+        {
+          "id": "raul-mai-phuong-01-img-0813",
+          "driveId": "1LDti4zYI_ruV0txnqJJETSR_whj-lHJZ",
+          "originalName": "IMG_0813.JPG",
+          "title": "IMG_0813",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/01-img-0813.webp",
+          "width": 2560,
+          "height": 1783
+        },
+        {
+          "id": "raul-mai-phuong-02-img-0814",
+          "driveId": "1ioQVzx1KOxBbcB5n5CFRKL8r-1hhQ6a2",
+          "originalName": "IMG_0814.JPG",
+          "title": "IMG_0814",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/02-img-0814.webp",
+          "width": 2560,
+          "height": 1703
+        },
+        {
+          "id": "raul-mai-phuong-03-img-1088",
+          "driveId": "1pJSUtlcJ4zXi-pk37h2QifzJoCuxj1Fi",
+          "originalName": "IMG_1088.JPG",
+          "title": "IMG_1088",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/03-img-1088.webp",
+          "width": 1270,
+          "height": 2257
+        },
+        {
+          "id": "raul-mai-phuong-04-img-1357",
+          "driveId": "1FbN5SqQkLW_Z1B4jPIHsXEoEeP6fsd1M",
+          "originalName": "IMG_1357.JPG",
+          "title": "IMG_1357",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/04-img-1357.webp",
+          "width": 2560,
+          "height": 2108
+        },
+        {
+          "id": "raul-mai-phuong-05-img-1358",
+          "driveId": "1JQYnjtoIRP9mk8UFa8wMyXSItGdbYLVG",
+          "originalName": "IMG_1358.JPG",
+          "title": "IMG_1358",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/05-img-1358.webp",
+          "width": 2560,
+          "height": 3847
+        },
+        {
+          "id": "raul-mai-phuong-06-img-1362",
+          "driveId": "1rYfDXWZ7x2byZJpjJfjktajMxHuouA4W",
+          "originalName": "IMG_1362.JPG",
+          "title": "IMG_1362",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/06-img-1362.webp",
+          "width": 1320,
+          "height": 1657
+        },
+        {
+          "id": "raul-mai-phuong-07-img-1363",
+          "driveId": "1Dz_ZT3Wsxg02T_CRzZbrDTg6S-khitsm",
+          "originalName": "IMG_1363.JPG",
+          "title": "IMG_1363",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/07-img-1363.webp",
+          "width": 1315,
+          "height": 2084
+        },
+        {
+          "id": "raul-mai-phuong-08-img-1364",
+          "driveId": "1RMaVBsbzdTgAOEtJZJ8B0TgYEUmzknqE",
+          "originalName": "IMG_1364.JPG",
+          "title": "IMG_1364",
+          "albumSlug": "raul-mai-phuong",
+          "albumTitle": "Raul Mai Phương",
+          "src": "/images/albums/raul-mai-phuong/08-img-1364.webp",
+          "width": 1317,
+          "height": 2341
+        }
+      ]
     }
   ],
   "videos": [
@@ -1755,6 +1850,90 @@
       "sourceFolder": "Duy Quỳnh - Mitchell",
       "videoSrc": "/api/video/duy-quynh-mitchell-01-quynh-mitchell",
       "duration": 21
+    },
+    {
+      "id": "tk-vows-hungary-hoang-hon",
+      "driveId": "tiktok-7722539329309904134",
+      "originalName": "tk-vows-hungary-hoang-hon.mp4",
+      "title": "Chú rể Hungary đọc Vows giữa chiều hoàng hôn Sài Gòn",
+      "src": "/images/video-thumbs/tk-vows-hungary-hoang-hon.webp",
+      "width": 1080,
+      "height": 1920,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7722539329309904134",
+      "videoSrc": "/api/video/tk-vows-hungary-hoang-hon",
+      "duration": 66.94,
+      "sourceFolder": "tiktok"
+    },
+    {
+      "id": "tk-love-story-thinh-ngan",
+      "driveId": "tiktok-7722155149455625478",
+      "originalName": "tk-love-story-thinh-ngan.mp4",
+      "title": "Love story Thịnh & Ngân",
+      "src": "/images/video-thumbs/tk-love-story-thinh-ngan.webp",
+      "width": 720,
+      "height": 1280,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7722155149455625478",
+      "videoSrc": "/api/video/tk-love-story-thinh-ngan",
+      "duration": 70.33,
+      "sourceFolder": "tiktok"
+    },
+    {
+      "id": "tk-re-entrance-hungary",
+      "driveId": "tiktok-7722183333815307521",
+      "originalName": "tk-re-entrance-hungary.mp4",
+      "title": "Màn Re-Entrance cực sung của cặp đôi Hungary",
+      "src": "/images/video-thumbs/tk-re-entrance-hungary.webp",
+      "width": 720,
+      "height": 1280,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7722183333815307521",
+      "videoSrc": "/api/video/tk-re-entrance-hungary",
+      "duration": 53.23,
+      "sourceFolder": "tiktok"
+    },
+    {
+      "id": "tk-game-kahoot",
+      "driveId": "tiktok-7719822917869014278",
+      "originalName": "tk-game-kahoot.mp4",
+      "title": "Gameshow Kahoot trong tiệc cưới",
+      "src": "/images/video-thumbs/tk-game-kahoot.webp",
+      "width": 720,
+      "height": 1280,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7719822917869014278",
+      "videoSrc": "/api/video/tk-game-kahoot",
+      "duration": 50.63,
+      "sourceFolder": "tiktok"
+    },
+    {
+      "id": "tk-after-party-dj",
+      "driveId": "tiktok-7705363052165696776",
+      "originalName": "tk-after-party-dj.mp4",
+      "title": "After Party bùng nổ cùng DJ",
+      "src": "/images/video-thumbs/tk-after-party-dj.webp",
+      "width": 576,
+      "height": 1024,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7705363052165696776",
+      "videoSrc": "/api/video/tk-after-party-dj",
+      "duration": 35.2,
+      "sourceFolder": "tiktok"
+    },
+    {
+      "id": "tk-mc-gia-tien-lam-gi",
+      "driveId": "tiktok-7720805400064445702",
+      "originalName": "tk-mc-gia-tien-lam-gi.mp4",
+      "title": "MC Gia Tiên sẽ làm gì trong buổi lễ?",
+      "src": "/images/video-thumbs/tk-mc-gia-tien-lam-gi.webp",
+      "width": 720,
+      "height": 1280,
+      "isVideo": true,
+      "embedUrl": "https://www.tiktok.com/@nhuweddinghost/video/7720805400064445702",
+      "videoSrc": "/api/video/tk-mc-gia-tien-lam-gi",
+      "duration": 77.27,
+      "sourceFolder": "tiktok"
     }
   ],
   "feedbacks": [

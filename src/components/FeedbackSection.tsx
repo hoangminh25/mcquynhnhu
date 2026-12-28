@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Film,
   Maximize2,
   Play,
@@ -188,57 +189,78 @@ export function FeedbackSection() {
           </div>
         </div>
 
-        {/* Video testimonials */}
+        {/* Video feedback cards */}
         {videoFeedbacks.length > 0 && (
           <div className="pt-6 flex flex-wrap justify-center gap-3.5 sm:gap-6">
             {videoFeedbacks.map((vfb) => {
               const duration = formatDuration(vfb.duration);
               return (
-                <button
+                <div
                   key={vfb.id}
-                  type="button"
-                  onClick={() => setModalItem(vfb)}
-                  aria-label={`${t(copy.watchVideo)}: ${t(vfb.coupleName)}`}
-                  className="group relative w-[calc(50%-0.45rem)] sm:w-64 lg:w-[268px] aspect-[9/15] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#14251D] border border-[#DED7CA] hover:border-[#789575] shadow-md hover:shadow-2xl transition-colors duration-300 cursor-pointer flex flex-col justify-between text-left"
+                  className="group relative w-[calc(50%-0.45rem)] sm:w-64 lg:w-[268px] aspect-[9/15] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#14251D] border border-[#DED7CA] hover:border-[#789575] shadow-md hover:shadow-2xl transition-colors duration-300"
                 >
-                  <img
-                    src={vfb.src}
-                    alt={t(vfb.coupleName)}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/25 pointer-events-none" />
+                  <button
+                    type="button"
+                    onClick={() => setModalItem(vfb)}
+                    aria-label={`${t(copy.watchVideo)}: ${t(vfb.coupleName)}`}
+                    className="absolute inset-0 w-full h-full cursor-pointer flex flex-col justify-between text-left"
+                  >
+                    <img
+                      src={vfb.src}
+                      alt={t(vfb.coupleName)}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/25 pointer-events-none" />
 
-                  <div className="relative z-10 p-3 sm:p-3.5 flex justify-end">
-                    {duration && (
-                      <span className="text-[9px] sm:text-[10px] tabular-nums bg-black/65 backdrop-blur-md border border-white/20 px-2 py-0.5 rounded-full text-white/90">
-                        {duration}
-                      </span>
-                    )}
-                  </div>
+                    <div className="relative z-10 p-3 sm:p-3.5 flex justify-end">
+                      {duration && (
+                        <span className="text-[9px] sm:text-[10px] tabular-nums bg-black/65 backdrop-blur-md border border-white/20 px-2 py-0.5 rounded-full text-white/90">
+                          {duration}
+                        </span>
+                      )}
+                    </div>
 
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                    <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#1E352A] via-[#5c7a59] to-[#A7BF9E] text-white flex items-center justify-center shadow-[0_0_25px_rgba(120,149,117,0.7)] border border-white/30 transition-transform duration-300 group-hover:scale-110">
-                      <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 p-3 sm:p-3.5 space-y-2">
-                    <p className="font-editorial text-base sm:text-lg text-white leading-snug text-balance">
-                      {t(vfb.coupleName)}
-                    </p>
-                    <div className="flex items-center justify-between text-[9px] sm:text-[10px]">
-                      <span className="text-[#E5E8CE] group-hover:text-white flex items-center gap-1.5 transition-colors font-medium">
-                        <span>{t(copy.watchVideo)}</span>
-                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                      <span className="text-white/80 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10">
-                        <Film className="w-3 h-3 text-[#E5E8CE]" />
-                        <span>Video</span>
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#1E352A] via-[#5c7a59] to-[#A7BF9E] text-white flex items-center justify-center shadow-[0_0_25px_rgba(120,149,117,0.7)] border border-white/30 transition-transform duration-300 group-hover:scale-110">
+                        <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
                       </span>
                     </div>
-                  </div>
-                </button>
+
+                    <div className="relative z-10 p-3 sm:p-3.5 space-y-2">
+                      <p className="font-editorial text-base sm:text-lg text-white leading-snug text-balance">
+                        {t(vfb.coupleName)}
+                      </p>
+                      <div className="flex items-center justify-between text-[9px] sm:text-[10px]">
+                        <span className="text-[#E5E8CE] group-hover:text-white flex items-center gap-1.5 transition-colors font-medium">
+                          <span>{t(copy.watchVideo)}</span>
+                          <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                        <span className="text-white/80 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10">
+                          <Film className="w-3 h-3 text-[#E5E8CE]" />
+                          <span>Video</span>
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+
+                  {vfb.tiktokUrl && (
+                    <a
+                      href={vfb.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={
+                        locale === "vi"
+                          ? "Mở video trên TikTok"
+                          : "Watch on TikTok"
+                      }
+                      className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#14251D]/85 border border-[#789575]/45 text-[#E5E8CE] hover:text-[#FFFDF6] hover:border-[#E5E8CE] transition-all duration-300 text-[10px] font-medium shadow-md backdrop-blur-sm"
+                    >
+                      <span>TikTok</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  )}
+                </div>
               );
             })}
           </div>

@@ -1,0 +1,323 @@
+import fs from "node:fs";
+import path from "node:path";
+import https from "node:https";
+import sharp from "sharp";
+
+const ROOT = process.cwd();
+const PUB = path.join(ROOT, "public");
+const MANIFEST_PATH = path.join(ROOT, "src", "data", "assets-manifest.json");
+const SCRATCH =
+  "C:\\Users\\Admins\\.gemini\\antigravity-cli\\brain\\3870a75e-bc9e-475e-af0e-2400aad36e6b\\scratch";
+
+fs.mkdirSync(SCRATCH, { recursive: true });
+
+const ALBUM_SLUG = "raul-mai-phuong";
+const ALBUM_TITLE = "Raul Mai Phương";
+const ALBUM_DRIVE_ID = "15Uu3WWzXpjFR7ZrDuBSH5jg8c88VHuuM";
+
+const TARGETS = [
+  {
+    fileSlug: "01-img-0813",
+    driveId: "1LDti4zYI_ruV0txnqJJETSR_whj-lHJZ",
+    originalName: "IMG_0813.JPG",
+  },
+  {
+    fileSlug: "02-img-0814",
+    driveId: "1ioQVzx1KOxBbcB5n5CFRKL8r-1hhQ6a2",
+    originalName: "IMG_0814.JPG",
+  },
+  {
+    fileSlug: "03-img-1088",
+    driveId: "1pJSUtlcJ4zXi-pk37h2QifzJoCuxj1Fi",
+    originalName: "IMG_1088.JPG",
+  },
+  {
+    fileSlug: "04-img-1357",
+    driveId: "1FbN5SqQkLW_Z1B4jPIHsXEoEeP6fsd1M",
+    originalName: "IMG_1357.JPG",
+  },
+  {
+    fileSlug: "05-img-1358",
+    driveId: "1JQYnjtoIRP9mk8UFa8wMyXSItGdbYLVG",
+    originalName: "IMG_1358.JPG",
+  },
+  {
+    fileSlug: "06-img-1362",
+    driveId: "1rYfDXWZ7x2byZJpjJfjktajMxHuouA4W",
+    originalName: "IMG_1362.JPG",
+  },
+  {
+    fileSlug: "07-img-1363",
+    driveId: "1Dz_ZT3Wsxg02T_CRzZbrDTg6S-khitsm",
+    originalName: "IMG_1363.JPG",
+  },
+  {
+    fileSlug: "08-img-1364",
+    driveId: "1RMaVBsbzdTgAOEtJZJ8B0TgYEUmzknqE",
+    originalName: "IMG_1364.JPG",
+  },
+];
+
+function isHtmlHead(buf) {
+  const head = buf.subarray(0, 96).toString("utf8").trimStart().toLowerCase();
+  return head.startsWith("<!doctype") || head.startsWith("<html");
+}
+
+function fetchBuffer(url, maxRedirects = 8) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      url,
+      {
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        },
+        timeout: 45000,
+      },
+      (res) => {
+        if (
+          res.statusCode >= 300 &&
+          res.statusCode < 400 &&
+          res.headers.location &&
+          maxRedirects > 0
+        ) {
+          const next = res.headers.location.startsWith("http")
+            ? res.headers.location
+            : new URL(res.headers.location, url).toString();
+          res.resume();
+          return resolve(fetchBuffer(next, maxRedirects - 1));
+        }
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () =>
+          resolve({ status: res.statusCode || 0, buf: Buffer.concat(chunks) })
+        );
+      }
+    );
+    req.on("timeout", () => req.destroy(new Error(`Timeout: ${url}`)));
+    req.on("error", reject);
+  });
+}
+
+async function downloadOriginal(driveId) {
+  const urls = [
+    `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`,
+    `https://drive.google.com/uc?export=download&id=${driveId}`,
+  ];
+  for (const url of urls) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetchBuffer(url);
+        if (
+          res.status >= 200 &&
+          res.status < 300 &&
+          res.buf.length > 1000 &&
+          !isHtmlHead(res.buf)
+        ) {
+          const meta = await sharp(res.buf).metadata();
+          if (meta.width && meta.height) {
+            return res.buf;
+          }
+        }
+      } catch {
+        // retry
+      }
+      await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+    }
+  }
+  throw new Error(`Failed to download original image for ${driveId}`);
+}
+
+async function computeDhash(input) {
+  const { data } = await sharp(input)
+    .rotate()
+    .greyscale()
+    .resize(9, 8, { fit: "fill" })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let bits = "";
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      bits += data[y * 9 + x] > data[y * 9 + x + 1] ? "1" : "0";
+    }
+  }
+  return bits;
+}
+
+function hamming(a, b) {
+  let d = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) d++;
+  }
+  return d;
+}
+
+async function buildContactSheet(syncedFiles) {
+  const cellW = 320;
+  const cellH = 320;
+  const cols = 4;
+  const rows = Math.ceil(syncedFiles.length / cols);
+  const tiles = [];
+
+  for (const item of syncedFiles) {
+    const buf = await sharp(item.destPath)
+      .resize(cellW - 20, cellH - 20, {
+        fit: "contain",
+        background: { r: 237, g: 230, b: 214, alpha: 1 },
+      })
+      .png()
+      .toBuffer();
+    const meta = await sharp(buf).metadata();
+    const cell = await sharp({
+      create: {
+        width: cellW,
+        height: cellH,
+        channels: 4,
+        background: { r: 237, g: 230, b: 214, alpha: 1 },
+      },
+    })
+      .composite([
+        {
+          input: buf,
+          left: Math.floor((cellW - (meta.width || 280)) / 2),
+          top: Math.floor((cellH - (meta.height || 280)) / 2),
+        },
+      ])
+      .png()
+      .toBuffer();
+    tiles.push(cell);
+  }
+
+  const outPath = path.join(SCRATCH, "raul-mai-phuong-sheet.png");
+  await sharp({
+    create: {
+      width: cols * cellW,
+      height: rows * cellH,
+      channels: 4,
+      background: { r: 237, g: 230, b: 214, alpha: 1 },
+    },
+  })
+    .composite(
+      tiles.map((input, idx) => ({
+        input,
+        left: (idx % cols) * cellW,
+        top: Math.floor(idx / cols) * cellH,
+      }))
+    )
+    .png()
+    .toFile(outPath);
+  return outPath;
+}
+
+async function main() {
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+
+  const refPhotos = [
+    ...manifest.albums.flatMap((a) => a.photos),
+    ...manifest.editorialPortraits,
+  ].filter((p) => !p.id.startsWith(`${ALBUM_SLUG}-`));
+
+  console.log(`Computing dHash for ${refPhotos.length} existing photos...`);
+  const existingHashes = [];
+  for (const p of refPhotos) {
+    const fp = path.join(PUB, p.src.replace(/^\//, ""));
+    if (fs.existsSync(fp)) {
+      existingHashes.push({ id: p.id, hash: await computeDhash(fp) });
+    }
+  }
+
+  let album = manifest.albums.find((a) => a.slug === ALBUM_SLUG);
+  if (!album) {
+    album = {
+      slug: ALBUM_SLUG,
+      title: ALBUM_TITLE,
+      driveId: ALBUM_DRIVE_ID,
+      photos: [],
+    };
+    manifest.albums.push(album);
+  }
+
+  const syncedForSheet = [];
+  const syncedIds = [];
+
+  for (const t of TARGETS) {
+    const id = `${ALBUM_SLUG}-${t.fileSlug}`;
+    console.log(`Downloading original ${id} (${t.originalName})...`);
+    const origBuf = await downloadOriginal(t.driveId);
+    const candidateHash = await computeDhash(origBuf);
+
+    let minDist = Infinity;
+    let closestId = "";
+    for (const ref of existingHashes) {
+      const dist = hamming(candidateHash, ref.hash);
+      if (dist < minDist) {
+        minDist = dist;
+        closestId = ref.id;
+      }
+    }
+    if (minDist <= 9) {
+      console.warn(
+        `  [SKIP DUPLICATE] ${id} matches ${closestId} (dHash distance=${minDist})`
+      );
+      continue;
+    }
+
+    const relSrc = `/images/albums/${ALBUM_SLUG}/${t.fileSlug}.webp`;
+    const destPath = path.join(PUB, relSrc.replace(/^\//, ""));
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    const tmpPath = `${destPath}.tmp.webp`;
+
+    await sharp(origBuf)
+      .rotate()
+      .resize({ width: 2560, withoutEnlargement: true })
+      .webp({ quality: 95, smartSubsample: false, effort: 4 })
+      .toFile(tmpPath);
+    fs.renameSync(tmpPath, destPath);
+
+    const outMeta = await sharp(destPath).metadata();
+    const entry = {
+      id,
+      driveId: t.driveId,
+      originalName: t.originalName,
+      title: t.originalName.replace(/\.[^/.]+$/, ""),
+      albumSlug: ALBUM_SLUG,
+      albumTitle: ALBUM_TITLE,
+      src: relSrc,
+      width: outMeta.width || 1920,
+      height: outMeta.height || 1280,
+    };
+
+    const existingIdx = album.photos.findIndex(
+      (p) => p.id === id || p.driveId === t.driveId
+    );
+    if (existingIdx >= 0) {
+      album.photos[existingIdx] = entry;
+    } else {
+      album.photos.push(entry);
+    }
+
+    existingHashes.push({ id, hash: candidateHash });
+    syncedForSheet.push({ id, destPath });
+    syncedIds.push(id);
+    console.log(
+      `  [OK] ${id}: ${entry.width}x${entry.height} (minDist=${minDist} vs ${closestId})`
+    );
+  }
+
+  album.photos.sort((a, b) => a.id.localeCompare(b.id));
+  manifest.generatedAt = new Date().toISOString();
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2), "utf8");
+
+  console.log("SYNCED_IDS:", JSON.stringify(syncedIds));
+  if (syncedForSheet.length > 0) {
+    const sheetPath = await buildContactSheet(syncedForSheet);
+    console.log(
+      `Contact sheet saved: ${sheetPath} (${syncedForSheet.length} photos)`
+    );
+  }
+}
+
+main().catch((err) => {
+  console.error("SYNC RAUL MAI PHUONG FAILED:", err);
+  process.exit(1);
+});
