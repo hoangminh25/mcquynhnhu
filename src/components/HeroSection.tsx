@@ -16,11 +16,22 @@ interface HeroSlide {
   pos: string;
 }
 
-function pickAlbumPhoto(slug: string, idPrefix: string, alt: string): HeroSlide | null {
+function pickAlbumPhoto(
+  slug: string,
+  idPrefix: string,
+  alt: string,
+  pos = "object-[center_20%]"
+): HeroSlide | null {
   const album = CURATED_ALBUMS.find((a) => a.slug === slug);
   const photo = album?.photos.find((p) => p.id.startsWith(`${slug}-${idPrefix}`));
-  return photo ? { src: photo.src, alt, pos: "object-[center_20%]" } : null;
+  return photo ? { src: photo.src, alt, pos } : null;
 }
+
+const MOBILE_FIRST_SLIDE: HeroSlide = {
+  src: BRAND_ASSETS.aboutSquareCover,
+  alt: "Quỳnh Như Bilingual Wedding Host, Chạm vào cảm xúc, Kết nối đa nền văn hoá",
+  pos: "object-center",
+};
 
 const HERO_SLIDES: HeroSlide[] = [
   {
@@ -51,7 +62,8 @@ const HERO_SLIDES: HeroSlide[] = [
   pickAlbumPhoto(
     "ozzy-thuy-hang",
     "01-1",
-    "Lễ gia tiên song ngữ Ozzy & Thuý Hằng"
+    "Lễ gia tiên song ngữ Ozzy & Thuý Hằng",
+    "object-[86%_20%]"
   ),
 ].filter((s): s is HeroSlide => Boolean(s));
 
@@ -59,6 +71,7 @@ export function HeroSection() {
   const { locale, t } = useLanguage();
   const [slideIndex, setSlideIndex] = useState(0);
   const slide = HERO_SLIDES[slideIndex];
+  const mobileSlide = slideIndex === 0 ? MOBILE_FIRST_SLIDE : slide;
 
 
   useEffect(() => {
@@ -73,21 +86,43 @@ export function HeroSection() {
       id="top"
       className="relative w-full bg-[#1E352A] overflow-hidden"
     >
-      {/* Mobile-only square 1:1 hero cover cleanly below fixed Navbar */}
+      {/* Mobile-only square 1:1 hero cover cleanly below fixed Navbar with crossfade + Ken Burns */}
       <div className="flex flex-col md:hidden w-full pt-20 bg-[#1E352A]">
-        <div className="w-full bg-[#F5F1E6]">
-          <img
-            src={BRAND_ASSETS.aboutSquareCover}
-            alt="Quỳnh Như Bilingual Wedding Host, Chạm vào cảm xúc, Kết nối đa nền văn hoá"
-            width={1200}
-            height={1200}
-            fetchPriority="high"
-            decoding="async"
-            className="w-full aspect-square object-cover block rounded-none border-0"
-          />
+        <div className="relative w-full aspect-square overflow-hidden bg-[#1E352A]">
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={mobileSlide.src}
+              src={mobileSlide.src}
+              alt={mobileSlide.alt}
+              fetchPriority={slideIndex === 0 ? "high" : "auto"}
+              decoding="async"
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.4, ease: "easeOut" }}
+              className={`absolute inset-0 w-full h-full object-cover ${mobileSlide.pos} animate-ken-burns rounded-none border-0`}
+            />
+          </AnimatePresence>
         </div>
 
-        <div className="px-5 pt-6 pb-10">
+        {/* Mobile slide dots neatly below the square cover */}
+        <div className="flex items-center justify-center gap-1.5 pt-4 pb-1">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.src}
+              type="button"
+              onClick={() => setSlideIndex(idx)}
+              aria-label={`Mobile slide ${idx + 1}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                idx === slideIndex
+                  ? "w-5 bg-[#FFFDF6]"
+                  : "w-1.5 bg-[#FFFDF6]/45 hover:bg-[#FFFDF6]/80"
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="px-5 pt-4 pb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#789575]/90 text-[#FFFDF6] text-xs font-medium tracking-wider uppercase shadow-md">
             <Sparkles className="w-3.5 h-3.5" />
             <span className="whitespace-nowrap">{t(SITE_COPY.hero.badge)}</span>
