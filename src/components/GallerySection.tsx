@@ -9,6 +9,8 @@ import {
   EDITORIAL_PORTRAITS,
   NEW_GALLERY_PHOTO_IDS,
   SITE_COPY,
+  getPhotoObjectPosition,
+  toMarqueeThumbSrc,
 } from "@/data/site-content";
 
 interface GalleryItem {
@@ -131,8 +133,9 @@ export function GallerySection() {
           tiltOffset={rowIdx}
           photos={row.map(({ item }) => ({
             key: item.id,
-            src: item.src,
+            src: toMarqueeThumbSrc(item.src),
             alt: locale === "vi" ? item.captionVi : item.captionEn,
+            objectPosition: getPhotoObjectPosition(item.id),
           }))}
           onPhotoClick={(i) => setLightboxIdx(row[i].idx)}
         />

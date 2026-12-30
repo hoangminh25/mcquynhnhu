@@ -13,7 +13,7 @@ import {
 export function AboutSection() {
   const { t } = useLanguage();
   const featurePortrait =
-    EDITORIAL_PORTRAITS.find((p) => p.id === "img-3311") ??
+    EDITORIAL_PORTRAITS.find((p) => p.id === "img-2939") ??
     EDITORIAL_PORTRAITS[0];
 
   const icons = [Heart, Globe2, CalendarCheck2];
@@ -35,6 +35,8 @@ export function AboutSection() {
           <img
             src={featurePortrait.src}
             alt="Chân dung MC Song Ngữ Quỳnh Như"
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto block rounded-none border-0"
           />
         </motion.div>
@@ -51,6 +53,8 @@ export function AboutSection() {
               <img
                 src={BRAND_ASSETS.logoColor}
                 alt="Monogram QN"
+                loading="lazy"
+                decoding="async"
                 className="h-14 w-auto object-contain"
               />
               <span className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#789575] font-semibold">

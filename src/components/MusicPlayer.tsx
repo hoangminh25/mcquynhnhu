@@ -19,6 +19,8 @@ export function MusicPlayer() {
   const fadeTimerRef = useRef<number | null>(null);
   const userPausedRef = useRef(false);
   const autoAdvanceRef = useRef(false);
+  const isMutedRef = useRef(false);
+  const didMountRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -26,6 +28,10 @@ export function MusicPlayer() {
   const [duration, setDuration] = useState(0);
   const [trackIdx, setTrackIdx] = useState(0);
   const track = MUSIC_PLAYLIST[trackIdx];
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
 
   const fadeToVolume = (targetVol: number) => {
     const audio = audioRef.current;
@@ -52,9 +58,17 @@ export function MusicPlayer() {
     if (!audio) return;
     audio.volume = 0;
 
+    const gestureEvents: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "touchstart",
+      "click",
+      "keydown",
+    ];
+
     const removeGestureListeners = () => {
-      window.removeEventListener("click", tryAutoStart);
-      window.removeEventListener("keydown", tryAutoStart);
+      for (const evt of gestureEvents) {
+        window.removeEventListener(evt, tryAutoStart, { capture: true });
+      }
     };
 
     const tryAutoStart = (event: Event) => {
@@ -75,29 +89,54 @@ export function MusicPlayer() {
       audioRef.current
         .play()
         .then(() => {
-          fadeToVolume(isMuted ? 0 : 0.45);
+          fadeToVolume(isMutedRef.current ? 0 : 0.45);
           removeGestureListeners();
         })
         .catch(() => {
-          // Wait for explicit click on player button
+          // Wait for next user gesture
         });
     };
 
     audio
       .play()
       .then(() => {
-        fadeToVolume(0.45);
+        fadeToVolume(isMutedRef.current ? 0 : 0.45);
       })
       .catch(() => {
-        window.addEventListener("click", tryAutoStart, { passive: true });
-        window.addEventListener("keydown", tryAutoStart, { passive: true });
+        for (const evt of gestureEvents) {
+          window.addEventListener(evt, tryAutoStart, {
+            capture: true,
+            passive: true,
+          });
+        }
       });
 
     return () => {
       removeGestureListeners();
       if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
     };
-  }, [isMuted]);
+  }, []);
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const audio = audioRef.current;
+    if (!audio || !autoAdvanceRef.current || userPausedRef.current) return;
+    audio.load();
+    audio
+      .play()
+      .then(() => {
+        autoAdvanceRef.current = false;
+        if (!isMutedRef.current && audio.volume === 0) {
+          fadeToVolume(0.45);
+        }
+      })
+      .catch(() => {
+        // Retry on canPlay event
+      });
+  }, [trackIdx]);
 
   const togglePlay = () => {
     const audio = audioRef.current;
@@ -139,7 +178,7 @@ export function MusicPlayer() {
       <audio
         ref={audioRef}
         src={track.src}
-        preload="auto"
+        preload="metadata"
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) setDuration(d);

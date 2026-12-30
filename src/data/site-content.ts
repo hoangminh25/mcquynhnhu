@@ -92,22 +92,52 @@ export const MUSIC_PLAYLIST: MusicTrack[] = [
   { id: "perfect", title: "Perfect", artist: "Ed Sheeran", src: "/api/audio/perfect" },
 ];
 
+export function toMarqueeThumbSrc(src: string): string {
+  if (src.startsWith("/images/albums/") || src.startsWith("/images/editorial/")) {
+    return src.replace(/^\/images\//, "/images/marquee-thumbs/");
+  }
+  return src;
+}
+
+export function getPhotoObjectPosition(idOrSrc: string): string | undefined {
+  if (
+    idOrSrc === "ozzy-thuy-hang-01-1" ||
+    idOrSrc.includes("/ozzy-thuy-hang/01-1.webp")
+  ) {
+    return "86% 20%";
+  }
+  if (
+    idOrSrc === "ozzy-thuy-hang-05-img-5759" ||
+    idOrSrc.includes("/ozzy-thuy-hang/05-img-5759.webp")
+  ) {
+    return "76% 20%";
+  }
+  if (
+    idOrSrc === "ozzy-thuy-hang-04-img-5758" ||
+    idOrSrc.includes("/ozzy-thuy-hang/04-img-5758.webp")
+  ) {
+    return "80% 25%";
+  }
+  return undefined;
+}
+
 export const BRAND_ASSETS = {
   coverHero:
     manifest.brandAssets.find((b) => b.id === "cover-opt2")?.src ??
-    "/images/brand/cover-opt2.png",
+    "/images/brand/cover-opt2.webp",
   aboutSquareCover:
     manifest.brandAssets.find((b) => b.id === "hinh-1-1")?.src ??
-    "/images/brand/hinh-1-1.png",
+    "/images/brand/hinh-1-1.webp",
+  ogPreview: "/images/brand/og-preview-2939.jpg",
   logoColor:
     manifest.brandAssets.find((b) => b.id === "logo-mau")?.src ??
-    "/images/brand/logo-mau.png",
+    "/images/brand/logo-mau.webp",
   logoWhite:
     manifest.brandAssets.find((b) => b.id === "logo-trang")?.src ??
-    "/images/brand/logo-trang.png",
+    "/images/brand/logo-trang.webp",
   logoDark:
     manifest.brandAssets.find((b) => b.id === "logo-den")?.src ??
-    "/images/brand/logo-den.png",
+    "/images/brand/logo-den.webp",
 };
 
 export const AWARD_ASSET = manifest.awardFeature;
@@ -325,10 +355,16 @@ export const SITE_COPY = {
         { id: "giatien", vi: "Lễ Gia Tiên", en: "Tea Ceremony" },
         { id: "gameshow", vi: "Gameshow & After Party", en: "Gameshow & Party" },
       ],
-      dateLabel: { vi: "Ngày, giờ & Địa điểm", en: "Date, Time & Venue" },
-      datePlaceholder: {
-        vi: "Ví dụ: Tối 18/10/2026 tại White Palace, TP.HCM",
-        en: "Example: Oct 18, 2026 evening at White Palace, HCMC",
+      weddingDateLabel: { vi: "Ngày tổ chức", en: "Wedding Date" },
+      weddingTimeLabel: { vi: "Giờ dự kiến", en: "Estimated Time" },
+      venueLabel: { vi: "Địa điểm dự kiến", en: "Wedding Venue" },
+      venuePlaceholder: {
+        vi: "Ví dụ: White Palace, TP.HCM",
+        en: "Example: White Palace, HCMC",
+      },
+      pastDateError: {
+        vi: "Vui lòng chọn ngày từ hôm nay trở về sau.",
+        en: "Please choose today or a future date.",
       },
       guestsLabel: { vi: "Số lượng khách dự kiến", en: "Estimated Guests" },
       guestsPlaceholder: { vi: "Ví dụ: 250 khách", en: "Example: 250 guests" },
@@ -377,8 +413,8 @@ export const SITE_COPY = {
       en: "Booking Process & Working Policy",
     },
     credit: {
-      vi: "MC Song Ngữ Quỳnh Như. Thiết kế tôn vinh những khoảnh khắc trọn vẹn.",
-      en: "Bilingual MC Quynh Nhu. Crafted for unforgettable wedding celebrations.",
+      vi: "MC Song Ngữ Quỳnh Như.",
+      en: "Bilingual MC Quynh Nhu.",
     },
   },
 };
@@ -387,11 +423,30 @@ const EXCLUDED_EDITORIAL_IDS = new Set([
   "1794234303947-2128965195230597562-4290309952219313851-d9484664e24c00834a6de0ea244ac1db",
   "3",
   "2",
+  "img-0679",
 ]);
 
-const EXCLUDED_ALBUM_PHOTO_IDS = new Set(["aishen-huyen-tram-10-img-6381"]);
+const EXCLUDED_ALBUM_PHOTO_IDS = new Set([
+  "aishen-huyen-tram-10-img-6381",
+  "mathias-yen-phuong-11-img-3827",
+  "manni-duyen-ngoc-04-1785047269961-2361631227849581047-2361631227849581047-7fddd02948685a62f957609b6e030615",
+  "aishen-huyen-tram-07-img-6378",
+  "aishen-huyen-tram-09-img-6380",
+  "ozzy-thuy-hang-08-img-5768",
+  "askan-hoai-thuong-02-img-0337",
+  "su-kien-cuoi-white-palace-06-img-2454",
+  "tu-hy-hoang-phuc-04-899648853-1561424769339206-6152544827449668940-n",
+  "mathias-yen-phuong-10-img-3826",
+  "su-kien-cuoi-white-palace-15-img-2543",
+  "mathias-yen-phuong-06-img-3820",
+]);
 
 export const NEW_GALLERY_PHOTO_IDS = [
+  "kieu-ngan-dang-khoa-01-pick-1",
+  "kieu-ngan-dang-khoa-02-pick-2",
+  "kieu-ngan-dang-khoa-03-pick-3",
+  "kieu-ngan-dang-khoa-04-pick-4",
+  "billy-diem-01-pick-1",
   "raul-mai-phuong-01-img-0813",
   "raul-mai-phuong-02-img-0814",
   "raul-mai-phuong-03-img-1088",
@@ -458,6 +513,14 @@ const ALBUM_META: Record<
     title: { vi: "Ozzy & Thuý Hằng", en: "Ozzy & Thuy Hang" },
     categoryLabel: { vi: "Lễ Đính Hôn Song Ngữ", en: "Bilingual Engagement Ceremony" },
   },
+  "kieu-ngan-dang-khoa": {
+    title: { vi: "Kiều Ngân & Đăng Khoa", en: "Kieu Ngan & Dang Khoa" },
+    categoryLabel: { vi: "Tiệc Cưới Song Ngữ", en: "Bilingual Wedding" },
+  },
+  "billy-diem": {
+    title: { vi: "Billy & Diễm", en: "Billy & Diem" },
+    categoryLabel: { vi: "Tiệc Cưới Song Ngữ", en: "Bilingual Wedding" },
+  },
   "raul-mai-phuong": {
     title: { vi: "Raul & Mai Phương", en: "Raul & Mai Phuong" },
     categoryLabel: { vi: "Tiệc Cưới Song Ngữ", en: "Bilingual Wedding" },
@@ -469,6 +532,8 @@ const ALBUM_META: Record<
 };
 
 const ALBUM_ORDER = [
+  "kieu-ngan-dang-khoa",
+  "billy-diem",
   "raul-mai-phuong",
   "su-kien-cuoi-white-palace",
   "aidan-nam-phuong",
@@ -980,7 +1045,14 @@ export const NEW_VIDEO_IDS = [
   "tk-mc-gia-tien-lam-gi",
 ];
 
-const EXCLUDED_VIDEO_IDS = new Set<string>([]);
+const EXCLUDED_VIDEO_IDS = new Set<string>([
+  "12-9-mathias-yen-phuong",
+  "08-5-le-tiec-toi",
+  "18-le-song-ngu-truyen-thong",
+  "duy-quynh-mitchell-01-quynh-mitchell",
+  "09-6",
+  "02-10",
+]);
 
 export const ALL_VIDEOS: CuratedVideo[] = (
   manifest.videos as ManifestVideo[]
@@ -1011,6 +1083,22 @@ const FEEDBACK_META: Record<
     tiktokUrl?: string;
   }
 > = {
+  "08-diem-billy": {
+    coupleName: { vi: "Cô dâu Diễm & Chú rể Billy", en: "Bride Diem & Groom Billy" },
+    ceremonyContext: { vi: "Lễ Đính Hôn Song ngữ", en: "Bilingual Engagement Ceremony" },
+    quote: {
+      vi: "Cảm ơn Daisy rất nhiều vì đã giúp mọi nghi thức hôm nay diễn ra thật trọn vẹn và suôn sẻ. Gia đình rất vinh dự khi có bạn đồng hành.",
+      en: "Thank you Daisy! And really appreciate you for making everything very smooth today. We are very honoured to have you here.",
+    },
+  },
+  "09-ngan-khoa": {
+    coupleName: { vi: "Cô dâu Kiều Ngân & Chú rể Đăng Khoa", en: "Bride Kieu Ngan & Groom Dang Khoa" },
+    ceremonyContext: { vi: "Tiệc cưới Song ngữ", en: "Bilingual Wedding Reception" },
+    quote: {
+      vi: "Ôi ba mẹ em khen á, nói vui, biết vậy đã book chị về từ sớm luôn.",
+      en: "My parents kept praising how lively and joyful the wedding was, saying they wished they had booked you even sooner.",
+    },
+  },
   "01-cd-duy-quynh": {
     coupleName: { vi: "Cô dâu Duy Quỳnh & Mitchell", en: "Bride Duy Quynh & Mitchell" },
     ceremonyContext: { vi: "Tiệc cưới Song ngữ", en: "Bilingual Wedding Reception" },

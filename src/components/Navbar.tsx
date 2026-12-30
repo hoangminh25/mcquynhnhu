@@ -30,7 +30,7 @@ export function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-[#F5F1E6]/92 backdrop-blur-md border-b border-[#789575]/20 shadow-sm"
-          : "bg-gradient-to-b from-[#1E352A]/70 via-[#1E352A]/35 to-transparent"
+          : "bg-[#1E352A]/90 md:bg-transparent md:bg-gradient-to-b md:from-[#1E352A]/70 md:via-[#1E352A]/35 md:to-transparent"
       }`}
     >
       <div className="w-full px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">

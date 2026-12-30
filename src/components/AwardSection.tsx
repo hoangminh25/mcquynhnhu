@@ -51,6 +51,8 @@ export function AwardSection() {
           <img
             src={AWARD_ASSET.src}
             alt={AWARD_ASSET.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto block rounded-none border-0"
           />
           <div

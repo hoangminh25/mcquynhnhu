@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -17,6 +17,23 @@ import { useLanguage } from "./LanguageContext";
 import { SocialIcon, SocialLinks } from "./SocialLinks";
 import { SITE_COPY, SOCIAL_ICONS, SOCIAL_LINKS } from "@/data/site-content";
 
+function getLocalTodayIso() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+const emptySubscribe = () => () => {};
+
+function formatDisplayDate(iso: string, locale: "vi" | "en") {
+  if (!iso) return locale === "vi" ? "Chưa chọn" : "Not specified";
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  return locale === "vi" ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+}
+
 export function BookingSection() {
   const { locale, t } = useLanguage();
   const f = SITE_COPY.bookingSection.form;
@@ -24,7 +41,15 @@ export function BookingSection() {
   const [coupleNames, setCoupleNames] = useState("");
   const [contactInfo, setContactInfo] = useState("");
   const [selectedTypes, setSelectedTypes] = useState<string[]>(["ballroom"]);
-  const [dateVenue, setDateVenue] = useState("");
+  const [weddingDate, setWeddingDate] = useState("");
+  const [weddingTime, setWeddingTime] = useState("");
+  const [venue, setVenue] = useState("");
+  const todayIso = useSyncExternalStore(
+    emptySubscribe,
+    getLocalTodayIso,
+    () => ""
+  );
+  const [dateError, setDateError] = useState("");
   const [guestCount, setGuestCount] = useState("");
   const [budget, setBudget] = useState("");
   const [notes, setNotes] = useState("");
@@ -51,6 +76,8 @@ export function BookingSection() {
       ? "Chưa chọn cụ thể"
       : "To be discussed";
 
+  const formattedDate = formatDisplayDate(weddingDate, locale);
+
   const summaryText =
     locale === "vi"
       ? [
@@ -58,7 +85,9 @@ export function BookingSection() {
           `Cô Dâu & Chú Rể: ${coupleNames || "Chưa điền"}`,
           `Liên hệ: ${contactInfo || "Chưa điền"}`,
           `Thể loại lễ: ${formattedTypes}`,
-          `Ngày, giờ & Địa điểm: ${dateVenue || "Chưa điền"}`,
+          `Ngày tổ chức: ${formattedDate}`,
+          `Giờ dự kiến: ${weddingTime || "Chưa điền"}`,
+          `Địa điểm dự kiến: ${venue || "Chưa điền"}`,
           `Số lượng khách dự kiến: ${guestCount || "Chưa điền"}`,
           `Ngân sách dự chi: ${budget || "Thoải mái trao đổi"}`,
           `Mong muốn đặc biệt: ${notes || "Không có"}`,
@@ -68,7 +97,9 @@ export function BookingSection() {
           `Couple Names: ${coupleNames || "Not specified"}`,
           `Contact: ${contactInfo || "Not specified"}`,
           `Ceremony Type: ${formattedTypes}`,
-          `Date, Time & Venue: ${dateVenue || "Not specified"}`,
+          `Wedding Date: ${formattedDate}`,
+          `Estimated Time: ${weddingTime || "Not specified"}`,
+          `Venue: ${venue || "Not specified"}`,
           `Estimated Guests: ${guestCount || "Not specified"}`,
           `MC Budget: ${budget || "Flexible"}`,
           `Special Requests: ${notes || "None"}`,
@@ -76,6 +107,13 @@ export function BookingSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const minDate = todayIso || getLocalTodayIso();
+    if (!weddingDate || weddingDate < minDate) {
+      setDateError(t(f.pastDateError));
+      setSubmitted(false);
+      return;
+    }
+    setDateError("");
     setSubmitted(true);
     setBurstKey((prev) => prev + 1);
   };
@@ -276,20 +314,67 @@ export function BookingSection() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                htmlFor="qn-date"
+                className="block text-xs sm:text-sm uppercase tracking-[0.14em] font-semibold text-[#2F4A3B] mb-2"
+              >
+                {t(f.weddingDateLabel)}
+              </label>
+              <input
+                id="qn-date"
+                type="date"
+                required
+                min={todayIso || undefined}
+                value={weddingDate}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setWeddingDate(val);
+                  if (dateError && val && (!todayIso || val >= todayIso)) {
+                    setDateError("");
+                  }
+                }}
+                className="w-full px-4 py-3 bg-[#FFFDF6] border border-[#789575]/40 text-[#1E352A] text-sm focus:outline-none focus:border-[#1E352A] transition"
+              />
+              {dateError && (
+                <p role="alert" className="mt-1.5 text-xs text-red-700 font-medium">
+                  {dateError}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="qn-time"
+                className="block text-xs sm:text-sm uppercase tracking-[0.14em] font-semibold text-[#2F4A3B] mb-2"
+              >
+                {t(f.weddingTimeLabel)}
+              </label>
+              <input
+                id="qn-time"
+                type="time"
+                value={weddingTime}
+                onChange={(e) => setWeddingTime(e.target.value)}
+                className="w-full px-4 py-3 bg-[#FFFDF6] border border-[#789575]/40 text-[#1E352A] text-sm focus:outline-none focus:border-[#1E352A] transition"
+              />
+            </div>
+          </div>
+
           <div>
             <label
-              htmlFor="qn-date-venue"
+              htmlFor="qn-venue"
               className="block text-xs sm:text-sm uppercase tracking-[0.14em] font-semibold text-[#2F4A3B] mb-2"
             >
-              {t(f.dateLabel)}
+              {t(f.venueLabel)}
             </label>
             <input
-              id="qn-date-venue"
+              id="qn-venue"
               type="text"
               required
-              value={dateVenue}
-              onChange={(e) => setDateVenue(e.target.value)}
-              placeholder={t(f.datePlaceholder)}
+              value={venue}
+              onChange={(e) => setVenue(e.target.value)}
+              placeholder={t(f.venuePlaceholder)}
               className="w-full px-4 py-3 bg-[#FFFDF6] border border-[#789575]/40 text-[#1E352A] placeholder:text-[#789575]/70 text-sm focus:outline-none focus:border-[#1E352A] transition"
             />
           </div>

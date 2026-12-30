@@ -20,6 +20,7 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.mcquynhnhu.com"),
   title: "MC Song Ngữ Quỳnh Như | Bilingual Wedding Host",
   description:
     "MC Song Ngữ Quỳnh Như chuyên dẫn tiệc cưới song ngữ Anh và Việt, Lễ Vows thân mật, Ballroom sang trọng và Lễ Gia Tiên truyền thống tại Việt Nam và quốc tế.",
@@ -30,7 +31,21 @@ export const metadata: Metadata = {
     title: "MC Song Ngữ Quỳnh Như | Bilingual Wedding Host",
     description:
       "Chạm vào cảm xúc, Kết nối đa nền văn hoá. Á Quân Vietnam Wedding Host 2026 với hơn 6 năm kinh nghiệm và 300+ cặp đôi Việt và quốc tế.",
-    images: ["/images/brand/cover-opt2.png"],
+    images: [
+      {
+        url: "/images/brand/og-preview-2939.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MC Song Ngữ Quỳnh Như | Bilingual Wedding Host",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MC Song Ngữ Quỳnh Như | Bilingual Wedding Host",
+    description:
+      "Chạm vào cảm xúc, Kết nối đa nền văn hoá. Á Quân Vietnam Wedding Host 2026 với hơn 6 năm kinh nghiệm và 300+ cặp đôi Việt và quốc tế.",
+    images: ["/images/brand/og-preview-2939.jpg"],
   },
 };
 

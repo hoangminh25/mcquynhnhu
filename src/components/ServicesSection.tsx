@@ -5,7 +5,12 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 import { PhotoMarquee } from "./PhotoMarquee";
-import { SITE_COPY, WEDDING_SERVICES } from "@/data/site-content";
+import {
+  SITE_COPY,
+  WEDDING_SERVICES,
+  getPhotoObjectPosition,
+  toMarqueeThumbSrc,
+} from "@/data/site-content";
 
 export function ServicesSection() {
   const { t } = useLanguage();
@@ -100,8 +105,9 @@ export function ServicesSection() {
                 tiltOffset={idx}
                 photos={service.photos.map((photo) => ({
                   key: photo.src,
-                  src: photo.src,
+                  src: toMarqueeThumbSrc(photo.src),
                   alt: t(photo.alt),
+                  objectPosition: getPhotoObjectPosition(photo.src),
                 }))}
                 cardClassName="w-48 sm:w-60 lg:w-64"
               />

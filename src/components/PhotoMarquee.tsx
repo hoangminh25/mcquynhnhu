@@ -6,6 +6,7 @@ export interface MarqueePhoto {
   key: string;
   src: string;
   alt: string;
+  objectPosition?: string;
 }
 
 // Alternating tilt for the polaroid-style cards
@@ -62,6 +63,11 @@ export function PhotoMarquee({
                 alt={isClone ? "" : photo.alt}
                 loading="lazy"
                 decoding="async"
+                style={
+                  photo.objectPosition
+                    ? { objectPosition: photo.objectPosition }
+                    : undefined
+                }
                 className="w-full aspect-[4/5] object-cover object-[center_20%] rounded-xl block"
               />
             );
