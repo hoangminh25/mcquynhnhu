@@ -56,8 +56,10 @@ export function BookingSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [hasCopied, setHasCopied] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const confirmationRef = useRef<HTMLDivElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   const toggleType = (id: string) => {
     setSelectedTypes((prev) =>
@@ -115,6 +117,12 @@ export function BookingSection() {
       return;
     }
     setDateError("");
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    setCopied(false);
+    setHasCopied(false);
     setSubmitted(true);
     setBurstKey((prev) => prev + 1);
     window.requestAnimationFrame(() => {
@@ -126,13 +134,36 @@ export function BookingSection() {
   };
 
   const handleCopy = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2600);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(summaryText);
+        ok = true;
+      }
     } catch {
-      // Fallback if clipboard API blocked
+      // Fallback below
     }
+    if (!ok) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = summaryText;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        // Still advance guided CTA step on click
+      }
+    }
+    setHasCopied(true);
+    setCopied(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 2600);
   };
 
   const prepIcons = [Heart, Calendar, Users, CreditCard, PenLine];
@@ -173,43 +204,74 @@ export function BookingSection() {
               {summaryText}
             </pre>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
+                data-booking-action="copy"
                 onClick={handleCopy}
-                className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E352A] hover:bg-[#2F4A3B] text-[#FFFDF6] text-xs sm:text-sm font-medium transition cursor-pointer"
+                className={
+                  !hasCopied
+                    ? "booking-cta-highlight inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#1E352A] via-[#2B4D3C] to-[#1E352A] hover:from-[#264335] hover:to-[#264335] border-2 border-[#D4C38A] text-[#FFFDF6] text-sm sm:text-base font-semibold tracking-[0.01em] transition-all duration-300 cursor-pointer"
+                    : "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E352A]/85 hover:bg-[#1E352A] border border-[#1E352A]/20 text-[#FFFDF6] text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer"
+                }
               >
                 {copied ? (
-                  <Check className="w-4 h-4" />
+                  <Check className="relative z-10 w-4 h-4" />
                 ) : (
-                  <Copy className="w-4 h-4" />
+                  <Copy className="relative z-10 w-4 h-4" />
                 )}
-                <span>{copied ? t(f.copiedBtn) : t(f.copyBtn)}</span>
+                <span className="relative z-10">
+                  {copied ? t(f.copiedBtn) : t(f.copyBtn)}
+                </span>
               </button>
 
               <a
                 href={SOCIAL_LINKS.messenger}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#789575] hover:bg-[#5c7a59] text-[#FFFDF6] text-xs sm:text-sm font-medium transition"
+                data-booking-action="messenger"
+                className={
+                  hasCopied
+                    ? "booking-cta-highlight inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#1E352A] via-[#2B4D3C] to-[#1E352A] hover:from-[#264335] hover:to-[#264335] border-2 border-[#D4C38A] text-[#FFFDF6] text-sm sm:text-base font-semibold tracking-[0.01em] transition-all duration-300"
+                    : "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#789575]/85 hover:bg-[#5c7a59] text-[#FFFDF6] text-xs sm:text-sm font-medium transition-all duration-300 opacity-85 hover:opacity-100"
+                }
               >
-                <SocialIcon src={SOCIAL_ICONS.messenger} className="w-6 h-6" />
-                <span>{t(f.sendMessenger)}</span>
+                <SocialIcon
+                  src={SOCIAL_ICONS.messenger}
+                  className="relative z-10 w-6 h-6"
+                />
+                <span className="relative z-10">{t(f.sendMessenger)}</span>
               </a>
 
               <a
                 href={SOCIAL_LINKS.zalo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#789575] text-[#1E352A] hover:bg-[#F5F1E6] text-xs sm:text-sm font-medium transition"
+                data-booking-action="zalo"
+                className={
+                  hasCopied
+                    ? "booking-cta-highlight inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#3D634B] via-[#4F7B5E] to-[#3D634B] hover:from-[#32543F] hover:to-[#32543F] border-2 border-[#D4C38A] text-[#FFFDF6] text-sm sm:text-base font-semibold tracking-[0.01em] transition-all duration-300"
+                    : "inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#789575]/75 text-[#1E352A] hover:bg-[#F5F1E6] text-xs sm:text-sm font-medium transition-all duration-300 opacity-85 hover:opacity-100"
+                }
               >
-                <SocialIcon src={SOCIAL_ICONS.zalo} className="w-6 h-6" />
-                <span>{t(f.sendZalo)}</span>
+                <SocialIcon
+                  src={SOCIAL_ICONS.zalo}
+                  className="relative z-10 w-6 h-6"
+                />
+                <span className="relative z-10">{t(f.sendZalo)}</span>
               </a>
 
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => {
+                  if (copyTimerRef.current !== null) {
+                    window.clearTimeout(copyTimerRef.current);
+                    copyTimerRef.current = null;
+                  }
+                  setCopied(false);
+                  setHasCopied(false);
+                  setSubmitted(false);
+                }}
                 className="text-xs sm:text-sm underline underline-offset-4 text-[#2F4A3B] hover:text-[#1E352A] ml-auto cursor-pointer"
               >
                 {t(f.resetBtn)}

@@ -74,6 +74,24 @@ body {
   }
 }
 
+@keyframes bookingCtaGlow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 0 0 2px rgba(212, 195, 138, 0.72),
+      0 8px 22px -4px rgba(30, 53, 42, 0.45),
+      0 0 18px rgba(212, 195, 138, 0.42);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.035);
+    box-shadow:
+      0 0 0 3px rgba(235, 224, 178, 0.95),
+      0 14px 28px -4px rgba(30, 53, 42, 0.55),
+      0 0 30px rgba(212, 195, 138, 0.72);
+  }
+}
+
 @keyframes floatGentle {
   0%,
   100% {
@@ -205,6 +223,29 @@ body {
   pointer-events: none;
 }
 
+.booking-cta-highlight {
+  position: relative;
+  overflow: hidden;
+  animation: bookingCtaGlow 2.1s ease-in-out infinite;
+}
+
+.booking-cta-highlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 250, 232, 0.28) 45%,
+    rgba(235, 224, 178, 0.44) 50%,
+    rgba(255, 250, 232, 0.28) 55%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: bookingSheen 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .eq-bar {
   transform-origin: bottom;
   animation: eqBar 1s ease-in-out infinite;
@@ -222,6 +263,8 @@ body {
   .btn-shimmer::after,
   .booking-highlight-bar,
   .booking-highlight-bar::after,
+  .booking-cta-highlight,
+  .booking-cta-highlight::after,
   .eq-bar {
     animation: none !important;
   }
