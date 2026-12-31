@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -57,6 +57,7 @@ export function BookingSection() {
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
+  const confirmationRef = useRef<HTMLDivElement | null>(null);
 
   const toggleType = (id: string) => {
     setSelectedTypes((prev) =>
@@ -116,6 +117,12 @@ export function BookingSection() {
     setDateError("");
     setSubmitted(true);
     setBurstKey((prev) => prev + 1);
+    window.requestAnimationFrame(() => {
+      confirmationRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
   };
 
   const handleCopy = async () => {
@@ -135,6 +142,83 @@ export function BookingSection() {
       id="booking"
       className="relative w-full grid grid-cols-1 lg:grid-cols-12 overflow-hidden"
     >
+      {/* Full-width confirmation banner on submit */}
+      {submitted && (
+        <motion.div
+          ref={confirmationRef}
+          key={burstKey}
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.45 }}
+          className="lg:col-span-12 bg-[#E5E8CE] border-b border-[#789575]/45 px-5 sm:px-8 lg:px-8 py-8 sm:py-10 relative overflow-hidden scroll-mt-24"
+        >
+          <Sparkles className="absolute top-6 right-6 w-6 h-6 text-[#5c7a59] animate-twinkle" />
+          <div className="max-w-[1360px] mx-auto">
+            <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E352A]">
+              {t(f.successTitle)}
+            </h3>
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+              className="booking-highlight-bar mt-3.5 inline-flex max-w-full items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#1E352A] via-[#284738] to-[#1E352A] border border-[#D4C38A]/80 text-[#FFFDF6]"
+            >
+              <Sparkles className="relative z-10 w-4 h-4 sm:w-5 sm:h-5 text-[#EFE3B8] shrink-0 animate-twinkle" />
+              <p className="relative z-10 text-sm sm:text-base lg:text-[clamp(0.95rem,1.18vw,1.15rem)] font-semibold tracking-[0.01em] text-[#FFFDF6] [text-shadow:0_1px_10px_rgba(235,224,178,0.28)] lg:whitespace-nowrap leading-snug">
+                {t(f.successDesc)}
+              </p>
+            </motion.div>
+
+            <pre className="mt-5 p-4 sm:p-5 bg-[#FFFDF6] text-[#1E352A] text-xs sm:text-sm whitespace-pre-wrap font-sans border border-[#789575]/25 leading-relaxed">
+              {summaryText}
+            </pre>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E352A] hover:bg-[#2F4A3B] text-[#FFFDF6] text-xs sm:text-sm font-medium transition cursor-pointer"
+              >
+                {copied ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+                <span>{copied ? t(f.copiedBtn) : t(f.copyBtn)}</span>
+              </button>
+
+              <a
+                href={SOCIAL_LINKS.messenger}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#789575] hover:bg-[#5c7a59] text-[#FFFDF6] text-xs sm:text-sm font-medium transition"
+              >
+                <SocialIcon src={SOCIAL_ICONS.messenger} className="w-6 h-6" />
+                <span>{t(f.sendMessenger)}</span>
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.zalo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#789575] text-[#1E352A] hover:bg-[#F5F1E6] text-xs sm:text-sm font-medium transition"
+              >
+                <SocialIcon src={SOCIAL_ICONS.zalo} className="w-6 h-6" />
+                <span>{t(f.sendZalo)}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="text-xs sm:text-sm underline underline-offset-4 text-[#2F4A3B] hover:text-[#1E352A] ml-auto cursor-pointer"
+              >
+                {t(f.resetBtn)}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
       {/* Left: Deep Botanical Green Prep Checklist & Direct Social Channels */}
       <div className="lg:col-span-5 bg-[#1E352A] text-[#F5F1E6] px-6 sm:px-12 lg:px-14 py-16 lg:py-20 flex flex-col justify-between relative">
         <div>
@@ -184,71 +268,6 @@ export function BookingSection() {
 
       {/* Right: ALWAYS VISIBLE Inline Booking Form on Warm Beige */}
       <div className="lg:col-span-7 bg-[#F5F1E6] text-[#1E352A] px-6 sm:px-12 lg:px-16 py-16 lg:py-20 relative">
-        {submitted && (
-          <motion.div
-            key={burstKey}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45 }}
-            className="mb-8 p-6 sm:p-8 bg-[#E5E8CE] border border-[#789575]/45 relative overflow-hidden"
-          >
-            <Sparkles className="absolute top-4 right-4 w-6 h-6 text-[#5c7a59] animate-twinkle" />
-            <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#1E352A]">
-              {t(f.successTitle)}
-            </h3>
-            <p className="mt-2 text-sm text-[#2F4A3B] text-pretty">
-              {t(f.successDesc)}
-            </p>
-
-            <pre className="mt-4 p-4 bg-[#FFFDF6] text-[#1E352A] text-xs sm:text-sm whitespace-pre-wrap font-sans border border-[#789575]/25 leading-relaxed">
-              {summaryText}
-            </pre>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E352A] hover:bg-[#2F4A3B] text-[#FFFDF6] text-xs sm:text-sm font-medium transition cursor-pointer"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-                <span>{copied ? t(f.copiedBtn) : t(f.copyBtn)}</span>
-              </button>
-
-              <a
-                href={SOCIAL_LINKS.messenger}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#789575] hover:bg-[#5c7a59] text-[#FFFDF6] text-xs sm:text-sm font-medium transition"
-              >
-                <SocialIcon src={SOCIAL_ICONS.messenger} className="w-6 h-6" />
-                <span>{t(f.sendMessenger)}</span>
-              </a>
-
-              <a
-                href={SOCIAL_LINKS.zalo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#789575] text-[#1E352A] hover:bg-[#F5F1E6] text-xs sm:text-sm font-medium transition"
-              >
-                <SocialIcon src={SOCIAL_ICONS.zalo} className="w-6 h-6" />
-                <span>{t(f.sendZalo)}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="text-xs sm:text-sm underline underline-offset-4 text-[#2F4A3B] hover:text-[#1E352A] ml-auto cursor-pointer"
-              >
-                {t(f.resetBtn)}
-              </button>
-            </div>
-          </motion.div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
